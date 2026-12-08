@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="nl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactieve Zero-Data leeromgeving Mediawijsheid &amp; OPSEC voor het KIM (Operatie Digitale Spiegel)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>OPERATIE DIGITALE SPIEGEL — Mediawijsheid &amp; OPSEC | KIM</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#070d19',
+              900: '#0d172a',
+              800: '#13223b',
+              700: '#1c3154',
+            },
+            radar: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #070d19;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Subtiel nautisch radar-grid */
+    .radar-grid {
+      background-image:
+        linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    @keyframes radarSweep {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .radar-sweep {
+      background: conic-gradient(from 0deg, rgba(6, 182, 212, 0.18) 0deg, rgba(6, 182, 212, 0.0) 65deg, transparent 360deg);
+      animation: radarSweep 10s linear infinite;
+    }
+
+    .chapter-panel {
+      animation: fadeSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scanLine {
+      0% { top: 0%; opacity: 0.9; }
+      50% { opacity: 0.45; }
+      100% { top: 96%; opacity: 0.9; }
+    }
+    .exif-scan-line {
+      animation: scanLine 2.1s ease-in-out infinite alternate;
+    }
+
+    /* Range slider styling */
+    input[type="range"] {
+      accent-color: #06b6d4;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070d19; }
+    ::-webkit-scrollbar-thumb { background: #1c3154; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #264270; }
+
+    /* Printweergave: print uitsluitend het lichte, overzichtelijke Analistenrapport */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-report-container {
+        display: block !important;
+      }
+      @page {
+        margin: 14mm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-radar-500/30 selection:text-radar-400">
+
+  <!-- ==================== HOOFDAPPLICATIE (NIET GEPRINT) ==================== -->
+  <div class="no-print flex-1 flex flex-col">
+
+    <!-- STICKY BOVENBALK -->
+    <header class="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-md border-b border-radar-500/20 shadow-lg shadow-black/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Logo & Titel -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-navy-800 border border-radar-500/40 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-radar-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 4v5.2c0 5-3.4 8.5-7.5 9.8-4.1-1.3-7.5-4.8-7.5-9.8V7L12 3z" />
+                <circle cx="12" cy="11.5" r="2.5" />
+                <path stroke-linecap="round" d="M12 6.5v2.5M12 14v2.5" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-radar-400">KIM // KONINKLIJKE MARINE</p>
+              <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
+                OPERATIE DIGITALE SPIEGEL <span class="text-amber-400 font-semibold hidden md:inline">— Mediawijsheid &amp; OPSEC</span>
+              </h1>
+            </div>
+          </div>
+
+          <!-- Zero-Data Badge & Docentmodus -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 rounded-xl px-3 py-1.5 font-mono text-[11px] font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+              <span class="hidden sm:inline">ZERO-DATA // 100% LOKAAL</span>
+              <span class="sm:hidden">ZERO-DATA</span>
+            </div>
+
+            <button type="button" onclick="toggleDocentDrawer(true)" class="inline-flex items-center gap-1.5 bg-navy-800 hover:bg-navy-700 border border-amber-500/40 text-amber-400 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span>Docentmodus</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Klikbare 6-Hoofdstukken Voortgangsbalk -->
+        <nav aria-label="Hoofdstukken" class="mt-3 pt-2.5 border-t border-white/10">
+          <div id="stepper-nav" class="grid grid-cols-6 gap-1.5"></div>
+          <div class="mt-2 h-1.5 w-full bg-navy-800 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-radar-500 via-radar-400 to-amber-400 transition-all duration-300 rounded-full" style="width: 16.6%;"></div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- SFEERVOLLE MARITIEME HERO -->
+    <div class="relative overflow-hidden border-b border-radar-500/15 bg-navy-900">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Royal_Netherlands_Navy_frigate_HNLMS_Evertsen_(F805),_background,_the_attack_submarine_HNLMS_Dolfijn_(S808),_left,_and_the_submarine_support_ship_HNLMS_Mercuur_(A900)_conduct_maritime_operations_June_15_130615-N-ZL691-195.jpg?width=1400"
+        alt="Koninklijke Marine operaties"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-30"
+        onerror="this.style.display='none';"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-900/75"></div>
+      <div class="absolute inset-0 radar-grid opacity-80"></div>
+
+      <!-- Subtiele geanimeerde radar -->
+      <div class="hidden md:block absolute -right-24 -top-24 w-80 h-80 rounded-full border border-radar-500/20 overflow-hidden pointer-events-none">
+        <div class="w-full h-full radar-sweep rounded-full"></div>
+        <div class="absolute inset-8 rounded-full border border-radar-500/15"></div>
+        <div class="absolute inset-16 rounded-full border border-radar-500/15"></div>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] text-radar-400 bg-radar-500/10 border border-radar-500/30 px-3 py-1 rounded-full mb-2.5">
+            <span>52°57'N // 004°46'E</span>
+            <span class="text-slate-500">|</span>
+            <span>DEN HELDER — KIM</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Maritiem Inlichtingen- &amp; OPSEC-Lab
+          </h2>
+          <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+            Analyseer het volledig fictieve OSINT-dossier van <strong class="text-white">Adelborst V. Acature</strong>, toets je kennis en bouw je eigen analistenrapport. Alles blijft 100% lokaal in je browser.
+          </p>
+        </div>
+        <div class="font-mono text-xs text-slate-400 bg-navy-950/80 border border-white/10 rounded-xl px-4 py-2.5 shrink-0">
+          <p class="text-emerald-400 font-semibold">MODE: ZERO-DATA (IN-MEMORY)</p>
+          <p>LEIDRAAD: HANDLEIDING DEFENSIE</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOOFDWERKRUIMTE -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- ==================== HOOFDSTUK 1: BRIEFING, NULMETING & NIEUWSFEED ==================== -->
+      <section id="chapter-1" class="chapter-panel space-y-6">
+        <!-- Missiebriefing -->
+        <div class="bg-navy-900 border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-radar-400 bg-radar-500/10 border border-radar-500/30 px-3 py-1 rounded-full">
+              Hoofdstuk 1 // Missiebriefing
+            </span>
+            <span class="font-mono text-[11px] text-slate-400">FICTIEF DOSSIER: V. ACATURE</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white">Jouw opdracht als inlichtingenanalist</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Vandaag stap je in de schoenen van een inlichtingenanalist. Je onderzoekt de openbare digitale voetafdruk van <strong class="text-white">Adelborst V. Acature (100% fictief)</strong>. Kwaadwillenden hebben geen hackvaardigheden nodig: met openbare foto's, sportapps en berichten van familie leggen zij een compleet profiel bloot. Alle notities die je maakt blijven lokaal in het werkgeheugen en vormen straks jouw eindrapport.
+          </p>
+        </div>
+
+        <!-- 4-Vragen Nulmeting -->
+        <div class="bg-navy-900 border border-white/10 rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+            <div>
+              <h3 class="text-lg font-bold text-white">Nulmeting: Waar sta je nu?</h3>
+              <p class="text-xs text-slate-400">Geef eerlijk je huidige inschatting op de 4 onderdelen hieronder.</p>
+            </div>
+            <span id="nulmeting-summary-badge" class="font-mono text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-lg">
+              Vul de 4 vragen in
+            </span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <!-- Vraag 1: Slider OPSEC -->
+            <div class="p-4 rounded-xl bg-navy-950/75 border border-white/10 space-y-3">
+              <div class="flex justify-between items-start gap-2">
+                <label for="nm-opsec" class="text-sm font-medium text-slate-200">1. Hoe hoog schat je jouw huidige kennis in van <strong class="text-radar-400">OPSEC</strong> (posities, oefeningen, vertrektijden)?</label>
+                <span id="nm-opsec-val" class="font-mono text-base font-extrabold text-radar-400 shrink-0">5 / 10</span>
+              </div>
+              <input id="nm-opsec" type="range" min="1" max="10" value="5" oninput="updateNulmetingSlider('opsec', this.value)" class="w-full cursor-pointer" />
+              <div class="flex justify-between font-mono text-[10px] text-slate-500"><span>1 (Laag)</span><span>10 (Zeer hoog)</span></div>
+            </div>
+
+            <!-- Vraag 2: Slider PERSEC -->
+            <div class="p-4 rounded-xl bg-navy-950/75 border border-white/10 space-y-3">
+              <div class="flex justify-between items-start gap-2">
+                <label for="nm-persec" class="text-sm font-medium text-slate-200">2. Hoe goed zijn jouw eigen <strong class="text-radar-400">PERSEC</strong>-instellingen (geotags, Strava, volgers) op dit moment geregeld?</label>
+                <span id="nm-persec-val" class="font-mono text-base font-extrabold text-radar-400 shrink-0">5 / 10</span>
+              </div>
+              <input id="nm-persec" type="range" min="1" max="10" value="5" oninput="updateNulmetingSlider('persec', this.value)" class="w-full cursor-pointer" />
+              <div class="flex justify-between font-mono text-[10px] text-slate-500"><span>1 (Openbaar)</span><span>10 (Dichtgetimmerd)</span></div>
+            </div>
+
+            <!-- Vraag 3: Meerkeuze Meldprotocol -->
+            <div class="p-4 rounded-xl bg-navy-950/75 border border-white/10 space-y-2.5">
+              <p class="text-sm font-medium text-slate-200">3. Ken je het exacte <strong class="text-amber-400">meldprotocol</strong> bij een verdachte online benadering?</p>
+              <div class="grid grid-cols-3 gap-2" id="nm-meld-btns"></div>
+            </div>
+
+            <!-- Vraag 4: Meerkeuze Privé/Werk -->
+            <div class="p-4 rounded-xl bg-navy-950/75 border border-white/10 space-y-2.5">
+              <p class="text-sm font-medium text-slate-200">4. Vind je de grens tussen <strong class="text-amber-400">privé-accounts en vertegenwoordiger van Defensie</strong> altijd duidelijk?</p>
+              <div class="grid grid-cols-3 gap-2" id="nm-prive-btns"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actuele Nieuwsfeed (2026) -->
+        <div class="bg-navy-900 border border-white/10 rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-400">Actuele Nieuwsfeed // 2026</span>
+              <h3 class="text-lg font-bold text-white">Kansen, Beeldvorming &amp; Dreiging in het Nieuws</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Klik per bericht aan wat volgens jou de voornaamste impact is op Defensie.</p>
+            </div>
+            <span id="news-counter" class="font-mono text-xs text-radar-400 bg-navy-950 border border-radar-500/25 px-3 py-1 rounded-lg">0 / 4 beoordeeld</span>
+          </div>
+
+          <div id="news-grid" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOFDSTUK 2: HET OSINT-DOSSIER (8 SPOREN WORKBENCH) ==================== -->
+      <section id="chapter-2" class="chapter-panel hidden space-y-6">
+        <!-- Header + Live Tellers -->
+        <div class="bg-navy-900 border border-radar-500/30 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-radar-400">Hoofdstuk 2 // OSINT-Workbench • Fictief Dossier</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Dossier: Adelborst V. Acature (8 Sporen)</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Onderzoek elk spoor, beantwoord de <strong class="text-amber-400">Waar / Niet waar</strong>-stelling en noteer jouw analyse in <strong class="text-white">eigen woorden</strong>. Je notities worden automatisch meegenomen naar Hoofdstuk 3, 5 en 6.
+            </p>
+          </div>
+
+          <!-- Live Tellers -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="bg-navy-950 border border-radar-500/30 rounded-xl px-3.5 py-2.5 text-center min-w-[130px]">
+              <p class="font-mono text-[10px] uppercase text-slate-400">Waar/Niet waar</p>
+              <p class="font-mono text-lg font-extrabold text-radar-400"><span id="tf-score-display">0</span> / 8</p>
+            </div>
+            <div class="bg-navy-950 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-center min-w-[130px]">
+              <p class="font-mono text-[10px] uppercase text-slate-400">Eigen analyses</p>
+              <p class="font-mono text-lg font-extrabold text-amber-400"><span id="notes-count-display">0</span> / 8</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workbench Grid -->
+        <div class="grid lg:grid-cols-12 gap-5 items-start">
+          <!-- Linkerkolom: 8 Sporen -->
+          <div class="lg:col-span-4 bg-navy-900 border border-white/10 rounded-2xl p-3 space-y-1.5" id="osint-sidebar"></div>
+
+          <!-- Rechterkolom: Geselecteerd Spoor Detail -->
+          <div class="lg:col-span-8 bg-navy-900 border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5" id="osint-detail-panel"></div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOFDSTUK 3: DE RISICOMATRIX ==================== -->
+      <section id="chapter-3" class="chapter-panel hidden space-y-6">
+        <div class="bg-navy-900 border border-white/10 rounded-2xl p-6 shadow-xl space-y-5">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
+              Hoofdstuk 3 // Selecteren &amp; Wegen
+            </span>
+            <h2 class="text-2xl font-extrabold text-white mt-2">De OPSEC/PERSEC Risicomatrix</h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Weeg alle 8 sporen van Adelborst V. Acature op basis van jouw eigen notities uit Hoofdstuk 2:
+              <strong class="text-red-400">ROOD</strong> (Hoog risico — directe OPSEC/PERSEC-schending),
+              <strong class="text-amber-400">ORANJE</strong> (Gemiddeld risico — kwetsbaarheid/beleid) of
+              <strong class="text-emerald-400">GROEN</strong> (Laag risico — veilig binnen kaders).
+            </p>
+          </div>
+
+          <!-- Live Dreigingsmeter -->
+          <div class="bg-navy-950/85 border border-white/10 rounded-xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Live Dreigingsprofiel (V. Acature)</p>
+                <p id="risk-meter-label" class="text-base sm:text-lg font-extrabold text-slate-300">Nog niet ingedeeld</p>
+              </div>
+              <span id="risk-meter-count" class="font-mono text-xs text-radar-400 bg-navy-900 border border-radar-500/25 px-3 py-1 rounded-lg">0 / 8 ingedeeld</span>
+            </div>
+            <div class="w-full h-2.5 bg-navy-800 rounded-full overflow-hidden">
+              <div id="risk-meter-bar" class="h-full bg-slate-500 transition-all duration-300 rounded-full" style="width: 4%;"></div>
+            </div>
+          </div>
+
+          <!-- Lijst met de 8 sporen om te classificeren -->
+          <div id="risk-matrix-list" class="space-y-3"></div>
+
+          <!-- Controleknop & Samenvatting -->
+          <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <button type="button" onclick="checkRiskMatrix()" class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm px-5 py-2.5 rounded-xl transition-colors cursor-pointer shadow-sm">
+              Controleer mijn Risicomatrix
+            </button>
+            <p id="risk-check-summary" class="text-xs text-slate-400">Deel eerst de sporen in en klik daarna op controleren voor directe feedback.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOFDSTUK 4: MARITIEME PRAKTIJKDILEMMA'S ==================== -->
+      <section id="chapter-4" class="chapter-panel hidden space-y-6">
+        <div class="bg-navy-900 border border-white/10 rounded-2xl p-6 shadow-xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-radar-400 bg-radar-500/10 border border-radar-500/30 px-3 py-1 rounded-full">
+            Hoofdstuk 4 // Branching Scenarios + Eigen Reactie
+          </span>
+          <h2 class="text-2xl font-extrabold text-white mt-2">3 Maritieme Praktijkdilemma's</h2>
+          <p class="text-sm text-slate-300 mt-1">
+            Kies per situatie jouw handelingsoptie als toekomstig officier én schrijf in je eigen woorden op hoe jij het gesprek of de reactie concreet aanpakt.
+          </p>
+        </div>
+
+        <div id="dilemmas-container" class="space-y-5"></div>
+      </section>
+
+      <!-- ==================== HOOFDSTUK 5: DE DREIGINGSANALYSE VAN V. ACATURE ==================== -->
+      <section id="chapter-5" class="chapter-panel hidden space-y-6">
+        <div class="bg-navy-900 border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
+            Hoofdstuk 5 // Verwerken &amp; Advies
+          </span>
+          <h2 class="text-2xl font-extrabold text-white">De Dreigingsanalyse van Adelborst V. Acature</h2>
+          <p class="text-sm text-slate-300">
+            Hieronder zie je een samenvatting van jouw eigen bevindingen uit Hoofdstuk 2 en 3. Gebruik deze input om jouw definitieve adviesrapport voor V. Acature te schrijven.
+          </p>
+
+          <!-- Samenvatting van H2 en H3 -->
+          <div id="h5-recap-box" class="bg-navy-950/80 border border-white/10 rounded-xl p-4 space-y-3"></div>
+        </div>
+
+        <!-- 3 Gestructureerde Open Tekstvakken -->
+        <div class="bg-navy-900 border border-white/10 rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="space-y-2">
+            <label for="adv-threat" class="block text-sm font-bold text-white">
+              1. Grootste OPSEC/PERSEC-kwetsbaarheid (combinatie van sporen)
+              <span class="block text-xs font-normal text-slate-400 mt-0.5">Welke 2 of 3 sporen van V. Acature zijn in combinatie het gevaarlijkst, en waarom?</span>
+            </label>
+            <textarea id="adv-threat" rows="3" oninput="saveAdviceField('threat', this.value)" placeholder="Typ hier jouw analyse van de gevaarlijkste combinatie..." class="w-full rounded-xl bg-navy-950 border border-white/15 focus:border-radar-400 focus:outline-none p-3.5 text-sm text-slate-100 placeholder-slate-500"></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <label for="adv-measures" class="block text-sm font-bold text-white">
+              2. Concrete acties voor accounts &amp; instellingen (Top 3)
+              <span class="block text-xs font-normal text-slate-400 mt-0.5">Wat moet V. Acature vandaag nog aanpassen, verwijderen of melden?</span>
+            </label>
+            <textarea id="adv-measures" rows="3" oninput="saveAdviceField('measures', this.value)" placeholder="1. ...&#10;2. ...&#10;3. ..." class="w-full rounded-xl bg-navy-950 border border-white/15 focus:border-radar-400 focus:outline-none p-3.5 text-sm text-slate-100 placeholder-slate-500"></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <label for="adv-env" class="block text-sm font-bold text-white">
+              3. Advies voor omgeving (familie, vrienden &amp; collega's)
+              <span class="block text-xs font-normal text-slate-400 mt-0.5">Welke concrete afspraken moet V. Acature maken met familie, vrienden, collega's en de sportclub?</span>
+            </label>
+            <textarea id="adv-env" rows="3" oninput="saveAdviceField('environment', this.value)" placeholder="Beschrijf hoe V. Acature de omgeving bewust maakt..." class="w-full rounded-xl bg-navy-950 border border-white/15 focus:border-radar-400 focus:outline-none p-3.5 text-sm text-slate-100 placeholder-slate-500"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOFDSTUK 6: ANONIEME ZELFCHECK & EXPORT DOSSIER ==================== -->
+      <section id="chapter-6" class="chapter-panel hidden space-y-6">
+        <!-- Privacy Banner -->
+        <div class="bg-navy-900 border border-emerald-500/35 rounded-2xl p-6 shadow-xl space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-full">
+              Hoofdstuk 6 // Anonieme Zelfcheck &amp; Export
+            </span>
+            <span class="font-mono text-xs text-emerald-300">ZERO-DATA GARANTIE</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-white">Transfer naar Thuis &amp; Analistenrapport</h2>
+          <div class="bg-amber-500/10 border border-amber-500/35 rounded-xl p-4 text-xs sm:text-sm text-amber-200 leading-relaxed">
+            <strong>Let op:</strong> Vul hier <strong>GEEN</strong> echte persoonsgegevens in. Deze anonieme Ja/Nee-zelfcheck is puur bedoeld als jouw eigen actielijst voor thuis.
+          </div>
+        </div>
+
+        <!-- 8-Punten Anonieme Zelfcheck -->
+        <div class="bg-navy-900 border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <h3 class="text-lg font-bold text-white">Anonieme Zelfcheck (8 concrete punten)</h3>
+            <span id="selfcheck-count" class="font-mono text-xs text-radar-400">0 / 8 beantwoord</span>
+          </div>
+          <div id="selfcheck-list" class="grid md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Live Preview Analistenrapport + Export/Reset Knoppen -->
+        <div class="bg-navy-900 border border-radar-500/30 rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-radar-400 font-bold">Eindproduct</p>
+              <h3 class="text-xl font-extrabold text-white">Compleet Analistenrapport (Dossier Adelborst V. Acature)</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="printFullReport()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer shadow-md">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" /></svg>
+                Print / Opslaan als PDF
+              </button>
+              <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-1.5 bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                Wis sessie (Zero-Data reset)
+              </button>
+            </div>
+          </div>
+
+          <div id="live-report-preview" class="space-y-4 text-sm text-slate-300"></div>
+        </div>
+      </section>
+
+      <!-- ONDERSTE NAVIGATIE -->
+      <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+        <button id="btn-prev" type="button" onclick="changeChapter(-1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 bg-navy-900 text-slate-200 font-semibold text-sm hover:bg-navy-800 transition-colors disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+          &larr; Vorige
+        </button>
+        <span id="footer-chapter-label" class="font-mono text-xs text-slate-400">HOOFDSTUK 1 / 6</span>
+        <button id="btn-next" type="button" onclick="changeChapter(1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-radar-500 hover:bg-radar-400 text-navy-950 font-bold text-sm shadow-sm transition-colors disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+          Volgende &rarr;
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== DOCENTMODUS DRAWER ==================== -->
+  <div id="docent-drawer" class="no-print fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="docent-title">
+    <div class="fixed inset-0 bg-black/70 backdrop-blur-xs" onclick="toggleDocentDrawer(false)"></div>
+    <aside class="fixed inset-y-0 right-0 max-w-md w-full bg-navy-900 border-l border-amber-500/35 shadow-2xl flex flex-col">
+      <div class="bg-navy-950 px-6 py-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-amber-400 font-bold">Didactisch Coachen (Voerman &amp; Faber / Slooter)</p>
+          <h2 id="docent-title" class="text-lg font-extrabold text-white">Docentmodus &amp; LSD-Kader</h2>
+        </div>
+        <button type="button" onclick="toggleDocentDrawer(false)" class="p-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 cursor-pointer" aria-label="Sluiten">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-5 text-xs text-slate-300">
+        <!-- 7-Seconden Wachttijd-Timer -->
+        <div class="bg-navy-950 border border-amber-500/40 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-wider text-amber-400 font-bold">7-Seconden Wachttijd-Timer</p>
+              <p class="text-[11px] text-slate-400">Onderdruk de 'repair-reflex': laat de stilte werken.</p>
+            </div>
+            <span id="wait-timer-display" class="font-mono text-2xl font-extrabold text-white">7.0s</span>
+          </div>
+          <div class="w-full h-2.5 bg-navy-800 rounded-full overflow-hidden">
+            <div id="wait-timer-bar" class="h-full bg-amber-400 transition-all duration-100 rounded-full" style="width: 100%;"></div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="startWaitTimer()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold py-2 rounded-xl cursor-pointer">Start 7s Stilte</button>
+            <button type="button" onclick="resetWaitTimer()" class="px-3.5 bg-navy-800 hover:bg-navy-700 text-slate-200 font-semibold py-2 rounded-xl border border-white/10 cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <!-- LSD-Vragen per Hoofdstuk -->
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-radar-400">LSD-Vragen per Hoofdstuk</h3>
+
+          <div class="bg-navy-950/75 border border-white/10 rounded-xl p-3.5 space-y-1">
+            <p class="font-bold text-white">H1 — Briefing &amp; Nieuwsfeed</p>
+            <p>&bull; <em>"Welk nieuwsbericht raakte jou het meest als toekomstig officier, en waarom?"</em></p>
+          </div>
+          <div class="bg-navy-950/75 border border-white/10 rounded-xl p-3.5 space-y-1">
+            <p class="font-bold text-white">H2 — OSINT-Dossier (8 Sporen)</p>
+            <p>&bull; <em>"Welke 'Waar/Niet waar'-stelling verraste je het meest? Vat eens samen wat de kernregel is."</em></p>
+          </div>
+          <div class="bg-navy-950/75 border border-white/10 rounded-xl p-3.5 space-y-1">
+            <p class="font-bold text-white">H3 — Risicomatrix</p>
+            <p>&bull; <em>"Waarom twijfelde je bij een bepaald spoor tussen Oranje en Rood?"</em></p>
+          </div>
+          <div class="bg-navy-950/75 border border-white/10 rounded-xl p-3.5 space-y-1">
+            <p class="font-bold text-white">H4 — Praktijkdilemma's</p>
+            <p>&bull; <em>"Wat maakt het tijdens de Bootjesreis of in een groepsapp lastig om een collega aan te spreken?"</em></p>
+          </div>
+          <div class="bg-navy-950/75 border border-white/10 rounded-xl p-3.5 space-y-1">
+            <p class="font-bold text-white">H5 &amp; H6 — Dreigingsanalyse &amp; Zelfcheck</p>
+            <p>&bull; <em>"Welke ene actie ga jij vanavond als eerste uitvoeren op je eigen telefoon?"</em></p>
+          </div>
+        </div>
+
+        <!-- Spiekbriefje Defensie-handleiding -->
+        <div class="bg-navy-950/90 border border-radar-500/30 rounded-xl p-4 space-y-2">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-radar-400">Spiekbriefje Defensie-handleiding</h3>
+          <ul class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4">
+            <li><strong class="text-white">OPSEC/PERSEC:</strong> Nooit posities, vertrektijden, capaciteiten, tekortkomingen of oefeningen delen; geotags uit.</li>
+            <li><strong class="text-white">Vertegenwoordiger:</strong> In uniform of bij verwijzing naar eenheid word je altijd gezien als vertegenwoordiger van Defensie.</li>
+            <li><strong class="text-white">Logo's &amp; Huisstijl:</strong> Privégebruik van Defensie-logo's (profiel-/omslagfoto) is niet toegestaan.</li>
+            <li><strong class="text-white">Meldprotocol:</strong> Niet antwoorden, niets verwijderen, eerst screenshot maken en melden via <em>'melding voorval'</em> op intranet.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-white/10 bg-navy-950 text-right">
+        <button type="button" onclick="toggleDocentDrawer(false)" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-semibold border border-white/10 cursor-pointer">
+          Sluiten
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== ZERO-DATA RESET MODAL (GEEN CONFIRM()) ==================== -->
+  <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/75 backdrop-blur-xs" onclick="closeResetModal()"></div>
+    <div class="relative bg-navy-900 border border-red-500/40 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-extrabold text-white">Sessie volledig wissen?</h3>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Alle ingevulde antwoorden, analyses en vinkjes worden direct uit het browsergeheugen gewist (Zero-Data reset). Zorg dat je eerst je PDF hebt opgeslagen als je het rapport wilt bewaren.
+      </p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-semibold border border-white/10 cursor-pointer">Annuleren</button>
+        <button type="button" onclick="confirmSessionReset()" class="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-400 text-white text-xs font-bold cursor-pointer">Ja, wis alles</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRINTBARE VERSIE ANALISTENRAPPORT ==================== -->
+  <div id="print-report-container" class="hidden max-w-4xl mx-auto p-6 text-slate-900"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATIELOGICA ==================== -->
+  <script>
+    // ---------- STATE (100% IN-MEMORY / ZERO-DATA) ----------
+    let currentChapter = 1;
+    const totalChapters = 6;
+
+    const chaptersMeta = [
+      { num: 1, label: 'Briefing' },
+      { num: 2, label: 'OSINT (8)' },
+      { num: 3, label: 'Risicomatrix' },
+      { num: 4, label: 'Dilemma\'s' },
+      { num: 5, label: 'Advies' },
+      { num: 6, label: 'Rapport' }
+    ];
+
+    const state = {
+      nulmeting: { opsec: 5, persec: 5, meld: null, prive: null },
+      newsImpact: {},
+      osint: {
+        activeIdx: 0,
+        tfAnswers: {},   // { s1: true/false }
+        notes: {},       // { s1: "eigen tekst..." }
+        exifScanned: {}  // { s1: true }
+      },
+      riskSelections: {}, // { s1: 'red'|'orange'|'green' }
+      riskChecked: false,
+      dilemmas: {
+        choices: {},     // { d1: idx }
+        notes: {}        // { d1: "eigen reactie..." }
+      },
+      advice: {
+        threat: '',
+        measures: '',
+        environment: ''
+      },
+      selfCheck: {}      // { c1: 'ja'|'nee' }
+    };
+
+    // Helper: veilige afbeelding met maritieme SVG-fallback
+    function renderSafeImage(src, alt, fallbackTitle, heightClass = 'h-48') {
+      const safeTitle = fallbackTitle.replace(/'/g, "\\'");
+      return `
+        <div class="relative ${heightClass} w-full bg-navy-950 overflow-hidden rounded-xl border border-white/10">
+          <img src="${src}" alt="${alt}" class="w-full h-full object-cover"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden absolute inset-0 bg-gradient-to-br from-navy-900 to-navy-950 radar-grid flex flex-col items-center justify-center p-4 text-center">
+            <svg class="w-8 h-8 text-radar-400/75 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 4v5.2c0 5-3.4 8.5-7.5 9.8-4.1-1.3-7.5-4.8-7.5-9.8V7L12 3z" />
+            </svg>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-amber-400 font-bold">MARITIEM BEELDMATERIAAL</p>
+            <p class="text-xs text-slate-300 mt-1">${safeTitle}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- DATA: HOOFDSTUK 1 NIEUWSFEED (4 BERICHTEN 2026) ----------
+    const newsFeedData = [
+      {
+        id: 'nw1',
+        tag: 'POSITIEF // BEELDVORMING',
+        tagClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        date: 'Nov 2026 // Defensie.nl',
+        title: 'Zr.Ms. Evertsen begeleidt vrachtschip veilig door risicogebied',
+        summary: 'De Koninklijke Marine deelt via officiële kanalen beelden van een geslaagde maritieme inzet. Publieke steun en waardering nemen toe.',
+        options: ['Versterkt positieve beeldvorming', 'Direct OPSEC-lek', 'Geen impact'],
+        feedback: 'Positieve impact: officiële, vooraf getoetste berichtgeving versterkt het maatschappelijk draagvlak zonder operationele details prijs te geven.'
+      },
+      {
+        id: 'nw2',
+        tag: 'DREIGING // OPSEC',
+        tagClass: 'bg-red-500/15 text-red-300 border-red-500/30',
+        date: 'Okt 2026 // Marineblad',
+        title: 'Dronedreiging & observaties rond Nieuwe Haven Den Helder',
+        summary: 'Beveiligingsdiensten waarschuwen voor verhoogde interesse van buitenlandse actoren in ligplaatsen, vertrektijden en kadebewegingen.',
+        options: ['Direct OPSEC-risico bij kadefoto\'s', 'Alleen relevant bij uitzending', 'Alleen technisch probleem'],
+        feedback: 'Hoog OPSEC-risico: openbare kadefoto\'s en geotags helpen observatoren direct bij het in kaart brengen van scheepsbewegingen.'
+      },
+      {
+        id: 'nw3',
+        tag: 'NEGATIEF // SOCIAL MEDIA',
+        tagClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        date: 'Sep 2026 // Landelijk Dagblad',
+        title: 'Oefenlocatie uitgelekt door openbare sportapp-routes van militairen',
+        summary: 'Via openbare heatmaps van hardloopapps bleken tijdelijke oefenkampen en vaste routines van personeel eenvoudig herleidbaar.',
+        options: ['OPSEC- én PERSEC-kwetsbaarheid', 'Onschuldige privézaken', 'Positieve sportpromotie'],
+        feedback: 'Dubbele kwetsbaarheid: bewegingspatronen via sportapps verraden zowel militaire locaties (OPSEC) als privéroutines (PERSEC).'
+      },
+      {
+        id: 'nw4',
+        tag: 'DREIGING // OMGEVING',
+        tagClass: 'bg-red-500/15 text-red-300 border-red-500/30',
+        date: 'Aug 2026 // AIVD / MIVD',
+        title: 'Inlichtingendiensten benaderen militairen en naasten via sociale netwerken',
+        summary: 'Via nepprofielen van "onderzoekers" en openbare familieposts worden doelgericht profielen opgebouwd van defensiepersoneel.',
+        options: ['Noodzaak tot meldprotocol & familie-afspraken', 'Alleen risico voor generaals', 'Geen taak voor adelborsten'],
+        feedback: 'Cruciaal inzicht: ook jonge officieren en hun naasten zijn interessant voor profielopbouw. Meldprotocol en bewustwording thuis zijn essentieel.'
+      }
+    ];
+
+    // ---------- DATA: HOOFDSTUK 2 OSINT-DOSSIER (8 SPOREN) ----------
+    const osintTraces = [
+      {
+        id: 's1',
+        code: 'SPOOR 01',
+        title: 'Instagram-post vanaf de kade in Den Helder (Bootjesreis)',
+        channel: 'Instagram // @v_acature',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Zr.Ms._de_Ruyter_vertrekt_voor_EMASOH.jpg?width=900',
+        imgFallback: 'Zr.Ms. De Ruyter aan de kade in Den Helder',
+        content: 'Real-time foto vanaf de kade in Den Helder vlak vóór vertrek, met het schip duidelijk herkenbaar op de achtergrond. Bijschrift: "Over 2 uur trossen los richting het zuiden! #KoninklijkeMarine #Bootjesreis"',
+        hasExif: true,
+        exifData: [
+          'GPS-Coördinaten: 52.9614° N, 4.7819° E (Den Helder — Nieuwe Haven)',
+          'Tijdstempel: 08:14:22 CET (real-time geplaatst)',
+          'Apparaat: Smartphone (Locatievoorzieningen AAN • @v_acature)'
+        ],
+        statement: 'Omdat deze foto op een openbare kade is gemaakt en het schip toch zichtbaar is, levert real-time posten vóór vertrek geen OPSEC-risico op.',
+        correctAnswer: false,
+        explanation: 'NIET WAAR — Volgens de Handleiding sociale media van Defensie mag je nooit regels voor OPSEC breken door posities, vertrektijden of oefeningen real-time te delen. Juist de combinatie van schip + exacte vertrektijd + bestemming is waardevolle inlichtingeninformatie.',
+        prompt: 'Wat kan een vijandelijke inlichtingendienst concreet afleiden uit deze post en de EXIF-data? Noteer in eigen woorden:',
+        riskCorrect: 'red',
+        riskReason: 'Directe OPSEC-schending: real-time schip, positie en vertrektijd.'
+      },
+      {
+        id: 's2',
+        code: 'SPOOR 02',
+        title: 'Openbaar Strava-hardlooprondje rond Nieuwe Haven / KIM',
+        channel: 'Strava // v.acature (Openbare GPS-routes)',
+        customVisual: () => `
+          <div class="rounded-xl border border-white/10 bg-navy-950 p-4">
+            <div class="flex justify-between font-mono text-[11px] text-slate-400 mb-2">
+              <span>HARDLOOPRONDJE: 10.0 KM</span>
+              <span class="text-red-400 font-bold">ELKE DI &amp; DO 06:45</span>
+            </div>
+            <svg class="w-full h-40" viewBox="0 0 420 140" fill="none">
+              <rect width="420" height="140" rx="10" fill="#0d172a"/>
+              <path d="M0 35 H420 M0 70 H420 M0 105 H420 M80 0 V140 M180 0 V140 M280 0 V140" stroke="rgba(6,182,212,0.08)"/>
+              <rect x="235" y="18" width="150" height="58" rx="8" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.5)" stroke-dasharray="4 3"/>
+              <text x="248" y="38" font-size="10" font-family="monospace" fill="#fca5a5">NIEUWE HAVEN / KIM</text>
+              <path d="M62 108 C 100 42, 180 34, 228 48 C 268 62, 232 104, 185 112 C 135 120, 88 118, 62 108 Z" stroke="#ef4444" stroke-width="3.2" fill="rgba(239,68,68,0.06)"/>
+              <circle cx="62" cy="108" r="5.5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+              <text x="74" y="112" font-size="10" font-family="monospace" fill="#6ee7b7">START/FINISH: WOONWIJK DEN HELDER</text>
+            </svg>
+          </div>
+        `,
+        content: 'Hardlooprondjes van 10 km met exacte start- en eindtijd, een vaste route langs de Nieuwe Haven en het KIM, en terug naar een specifieke woonwijk in Den Helder.',
+        hasExif: false,
+        statement: 'Sportapps zoals Strava vallen onder privégebruik en vormen geen risico voor persoonlijke veiligheid (PERSEC), zolang je geen uniform draagt.',
+        correctAnswer: false,
+        explanation: 'NIET WAAR — Ook zonder uniform brengen openbare GPS-routes en geotags jouw vaste bewegingspatronen, woonadres en defensielocaties in kaart. Dit is een direct PERSEC- én OPSEC-risico.',
+        prompt: 'Welk patroon of risico zie jij hier voor de persoonlijke veiligheid (PERSEC) van V. Acature?',
+        riskCorrect: 'red',
+        riskReason: 'Direct PERSEC-risico: woonwijk, vaste tijden en route langs Nieuwe Haven / KIM.'
+      },
+      {
+        id: 's3',
+        code: 'SPOOR 03',
+        title: 'LinkedIn-profiel met rang, eenheid en plaatsing',
+        channel: 'LinkedIn // Adelborst V. Acature',
+        customVisual: () => `
+          <div class="rounded-xl border border-white/10 bg-navy-950 p-4 space-y-2.5">
+            <div class="flex items-center gap-3 pt-1">
+              <div class="w-10 h-10 rounded-full bg-radar-500/20 border border-radar-400/40 flex items-center justify-center font-mono font-bold text-radar-400">VA</div>
+              <div>
+                <p class="text-sm font-bold text-white">V. Acature</p>
+                <p class="text-xs text-slate-300">Adelborst KIM • Eenheid: Zeedienst • Toekomstige plaatsing: Fregat (Sensoren &amp; Wapensystemen)</p>
+              </div>
+            </div>
+          </div>
+        `,
+        content: 'V. Acature beschrijft op een volledig openbaar LinkedIn-profiel tot in detail zijn rang, opleiding op het KIM, eenheid en toekomstige plaatsing aan boord.',
+        hasExif: false,
+        statement: 'Een gedetailleerd LinkedIn-profiel met rang, eenheid en toekomstige plaatsing is volledig risicoloos omdat LinkedIn een zakelijk netwerk is.',
+        correctAnswer: false,
+        explanation: 'NIET WAAR — Inlichtingendiensten gebruiken LinkedIn actief om doelgericht personeel met interessante functies en plaatsingen in kaart te brengen. Beperk je tot hoofdlijnen en scherm je profielinstellingen af.',
+        prompt: 'Waarom is de combinatie van dit LinkedIn-profiel met andere openbare bronnen aantrekkelijk voor statelijke actoren?',
+        riskCorrect: 'orange',
+        riskReason: 'Kwetsbaarheid voor gerichte profielopbouw en benadering via zakelijk netwerk.'
+      },
+      {
+        id: 's4',
+        code: 'SPOOR 04',
+        title: 'Profielfoto in uniform met Defensie-logo & kazerne-achtergrond',
+        channel: 'Social Media // @v_acature',
+        customVisual: () => `
+          <div class="rounded-xl border border-amber-500/35 bg-navy-950 p-4 space-y-2.5">
+            <div class="rounded-lg bg-amber-500/10 border border-amber-500/35 px-3 py-2 font-mono text-[11px] text-amber-300 flex items-center justify-between">
+              <span>PROFIELFOTO: UNIFORM + OFFICIEEL DEFENSIE-LOGO</span>
+              <span class="font-bold">PRIVÉPROFIEL</span>
+            </div>
+            <p class="text-xs text-slate-300">Op de achtergrond zijn de toegangspoort, kentekens en gebouwen van de kazerne scherp herkenbaar.</p>
+          </div>
+        `,
+        content: 'V. Acature gebruikt een profielfoto in uniform mét het officiële logo van Defensie op een privéaccount, genomen voor een herkenbare kazerne-achtergrond.',
+        hasExif: false,
+        statement: 'Als militair mag je het officiële logo van Defensie of de Koninklijke Marine als privépersoon gebruiken in je profiel- of omslagfoto om trots uit te stralen.',
+        correctAnswer: false,
+        explanation: 'NIET WAAR — De Handleiding sociale media van Defensie is stellig: het is voor defensiemedewerkers als privépersoon niet toegestaan om logo\'s of huisstijlelementen van Defensie te gebruiken, omdat dit onterecht de indruk wekt van een officiële uiting onder ministeriële verantwoordelijkheid.',
+        prompt: 'Welke twee risico\'s of beleidsregels uit de Defensie-handleiding spelen hier tegelijk?',
+        riskCorrect: 'orange',
+        riskReason: 'Beleidsschending (Defensie-logo op privéprofiel) + herkenbare kazernelocatie.'
+      },
+      {
+        id: 's5',
+        code: 'SPOOR 05',
+        title: 'Openbaar wedstrijdschema lokale sportclub',
+        channel: 'Openbaar Web // Verenigingswebsite',
+        customVisual: () => `
+          <div class="rounded-xl border border-white/10 bg-navy-950 p-4 space-y-2 text-xs">
+            <div class="flex justify-between border-b border-white/10 pb-2">
+              <span class="font-bold text-emerald-400">HC/VV Noord-Holland — Heren 2</span>
+              <span class="font-mono text-[10px] text-slate-400">OPENBAAR VIA GOOGLE</span>
+            </div>
+            <p class="text-slate-300"><strong>Teamfoto &amp; Spelerslijst:</strong> <span class="text-amber-300 font-semibold">V. Acature</span> (Woonplaats: Den Helder)</p>
+            <p class="text-slate-300"><strong>Training:</strong> Elke woensdag 20:00 — Sportpark Den Helder</p>
+          </div>
+        `,
+        content: 'Openbare website van de lokale sportclub van V. Acature met volledige naam, woonplaats, teamfoto en wekelijkse trainingstijden en locaties.',
+        hasExif: false,
+        statement: 'Als je al je eigen social media-accounts op \'privé\' zet, ben je online volledig onvindbaar voor derden.',
+        correctAnswer: false,
+        explanation: 'NIET WAAR — Jouw digitale voetafdruk is breder dan alleen je eigen socials. Openbare verenigingswebsites, wedstrijdschema\'s en registers blijven via zoekmachines vindbaar en leveren waardevolle puzzelstukjes op.',
+        prompt: 'Welke extra puzzelstukjes geeft dit wedstrijdschema in combinatie met spoor 2 en 6?',
+        riskCorrect: 'orange',
+        riskReason: 'Kwetsbaarheid via derden: volledige naam, woonplaats en vaste privétijden openbaar.'
+      },
+      {
+        id: 's6',
+        code: 'SPOOR 06',
+        title: 'Openbare Facebook-post van familielid',
+        channel: 'Facebook // Openbaar bericht familielid',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Zr.Ms._Karel_Doorman_%26_Zr.Ms._Zeeland.jpg?width=900',
+        imgFallback: 'Schepen van de Koninklijke Marine',
+        content: 'Trotse openbare post met foto van V. Acature in uniform, volledige naam en de tekst: "Trots op V. Acature die morgen op vaarperiode/Bootjesreis vertrekt voor 3 weken richting het noorden!"',
+        hasExif: false,
+        statement: 'De veiligheidsregels voor sociale media gelden alleen voor de defensiemedewerker zelf; wat familie post valt volledig buiten jouw verantwoordelijkheid.',
+        correctAnswer: false,
+        explanation: 'NIET WAAR — De Defensie-handleiding benadrukt: "Zorg ervoor dat je familie en vrienden zich ook bewust zijn van deze risico\'s. Jij bent als defensiemedewerker niet de enige die (gevoelige) informatie kan delen."',
+        prompt: 'Hoe zou jij het gesprek met je familie aangaan over deze post? Schrijf kort op wat je zou zeggen:',
+        riskCorrect: 'red',
+        riskReason: 'Direct OPSEC/PERSEC-lek via derden: exact vertrek, duur en richting openbaar.'
+      },
+      {
+        id: 's7',
+        code: 'SPOOR 07',
+        title: 'Emotionele/boze reactie onder nieuwsbericht over Defensie',
+        channel: 'Nieuwsplatform // Openbare reacties (@v_acature)',
+        customVisual: () => `
+          <div class="rounded-xl border border-amber-500/35 bg-navy-950 p-4 space-y-2">
+            <div class="flex justify-between font-mono text-[10px] text-amber-400">
+              <span>REACTIE ONDER MAATSCHAPPELIJK NIEUWSBERICHT</span>
+              <span>@v_acature</span>
+            </div>
+            <p class="text-sm text-slate-200 italic">"Wat een onzin weer! Ik werk zelf bij de Marine en bij ons op het KIM gaat het beleid ook nergens over, wij hebben al maanden tekorten op belangrijke onderdelen..."</p>
+          </div>
+        `,
+        content: 'V. Acature reageert uit boosheid onder een openbaar nieuwsbericht over Defensie, spreekt over interne tekorten en linkt zichzelf direct aan de Koninklijke Marine.',
+        hasExif: false,
+        statement: 'Als je in je vrije tijd uit boosheid reageert onder een nieuwsbericht en interne tekorten noemt, valt dat gewoon onder privévrijheid zonder gevolgen voor Defensie.',
+        correctAnswer: false,
+        explanation: 'NIET WAAR — De Handleiding sociale media stelt duidelijk: schrijf nooit iets uit boosheid of emotie, deel geen interne tekortkomingen of ongeautoriseerde informatie, en besef dat alles online voor altijd blijft staan.',
+        prompt: 'Welke twee regels uit de Defensie-handleiding worden hier geschonden, en wat is het risico voor V. Acature en Defensie?',
+        riskCorrect: 'red',
+        riskReason: 'Schending OPSEC (interne tekorten) en onwenselijk gedrag (reageren uit boosheid).'
+      },
+      {
+        id: 's8',
+        code: 'SPOOR 08',
+        title: 'Verdachte DM / LinkedIn-benadering van onbekend profiel',
+        channel: 'LinkedIn / Instagram DM // @MaritimeSpotterNL',
+        customVisual: () => `
+          <div class="rounded-xl border border-red-500/35 bg-navy-950 p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-white">@MaritimeSpotterNL <span class="font-mono text-[10px] text-red-400 ml-1">ONBEKEND PROFIEL</span></span>
+              <span class="font-mono text-[10px] text-slate-500">21:08</span>
+            </div>
+            <p class="text-sm text-red-200 bg-red-500/10 border border-red-500/20 rounded-lg p-3">
+              "Hoi V. Acature, gaaf dat je op het KIM zit! Ik doe onderzoek naar marineschepen. Op welk schip word je geplaatst en wanneer vertrekken jullie precies?"
+            </p>
+          </div>
+        `,
+        content: 'Een onbekend profiel benadert V. Acature vriendelijk via een privébericht en vraagt gericht door naar het schip, de plaatsing en de exacte vertrektijden.',
+        hasExif: false,
+        statement: 'Bij een verdachte of ongewenste benadering op social media moet je het bericht direct verwijderen en het account blokkeren zonder verder iets te bewaren.',
+        correctAnswer: false,
+        explanation: 'NIET WAAR — Volgens het officiële meldprotocol van Defensie maak je eerst een screenshot, verwijder je niets vooraf, geef je geen antwoord en maak je direct een officiële melding via \'melding voorval\' op intranet.',
+        prompt: 'Beschrijf stap voor stap wat V. Acature nu exact moet doen volgens het meldprotocol:',
+        riskCorrect: 'red',
+        riskReason: 'Directe inlichtingenbenadering: meldprotocol met screenshot is verplicht.'
+      }
+    ];
+
+    // ---------- DATA: HOOFDSTUK 4 DILEMMA'S ----------
+    const dilemmasData = [
+      {
+        id: 'd1',
+        tag: 'DILEMMA 01 // BOOTJESREIS & VAARPERIODE',
+        title: 'De Havenfoto vóór vertrek',
+        scenario: 'Tijdens de Bootjesreis/vaarperiode wil een medestudent vlak vóór vertrek een real-time foto vanaf de kade posten op Instagram met het schip en de havennaam duidelijk in beeld.',
+        options: [
+          { label: 'Niets zeggen — je wilt de sfeer vlak voor vertrek niet verpesten.', correct: false, feedback: 'OPSEC-risico: wegkijken ondermijnt de veiligheid van schip en bemanning.' },
+          { label: 'Hem publiekelijk in de peloton-groepsapp afkatten dat hij de regels overtreedt.', correct: false, feedback: 'Sociaal niet sterk: publiekelijk aanspreken wekt weerstand en schaadt de onderlinge relatie.' },
+          { label: 'Rustig 1-op-1 aanspreken op OPSEC en voorstellen om pas na vertrek (zonder locatie/details) iets te posten.', correct: true, feedback: 'Uitstekend leiderschap: je borgt OPSEC én de sociale veiligheid door constructief aan te spreken.' }
+        ]
+      },
+      {
+        id: 'd2',
+        tag: 'DILEMMA 02 // MELDPROTOCOL',
+        title: 'Verdachte online benadering over KIM / schip',
+        scenario: 'V. Acature ontvangt op LinkedIn een bericht van een onbekend profiel dat zich voordoet als journalist/onderzoeker en doorvraagt over wachtroosters, het KIM en vertrektijden van schepen.',
+        options: [
+          { label: 'Vriendelijk antwoorden dat je niets mag zeggen en het bericht daarna direct verwijderen.', correct: false, feedback: 'Fout: niet antwoorden en nooit iets verwijderen voordat je bewijs hebt vastgelegd.' },
+          { label: 'Niet antwoorden, niet op links klikken, direct een screenshot maken en officieel melden via \'melding voorval\' op intranet.', correct: true, feedback: '100% conform de Defensie-handleiding: zo kunnen beveiligingsfunctionarissen de benadering onderzoeken.' },
+          { label: 'Het bericht negeren en er verder niets mee doen, het zal wel spam zijn.', correct: false, feedback: 'Risicovol: verdachte defensiegerelateerde benaderingen moeten altijd officieel worden gemeld.' }
+        ]
+      },
+      {
+        id: 'd3',
+        tag: 'DILEMMA 03 // FAMILIE & OMGEVING',
+        title: 'Enthousiast familielid op openbare social media',
+        scenario: 'Een trots familielid van V. Acature plaatst op een openbaar Facebook-account een foto in uniform met daarbij de exacte vertrekdatum en oefenlocatie van de komende vaarperiode.',
+        options: [
+          { label: 'Laten staan, je wilt je familie niet teleurstellen of boos maken.', correct: false, feedback: 'OPSEC/PERSEC-risico: ook familie kan onbedoeld gevoelige informatie lekken.' },
+          { label: 'Direct bellen, uitleggen waarom dit risico\'s oplevert voor jou én henzelf, en samen de post aanpassen of verwijderen.', correct: true, feedback: 'Juist gehandeld: vanuit relatie en uitleg creëer je bewustwording in je directe omgeving.' },
+          { label: 'Alleen zelf je eigen naam uit de foto ont-taggen zonder iets te zeggen.', correct: false, feedback: 'Onvoldoende: de openbare tekst met vertrekdatum, foto en oefenlocatie blijft gewoon vindbaar.' }
+        ]
+      }
+    ];
+
+    // ---------- DATA: HOOFDSTUK 6 ANONIEME ZELFCHECK (8 PUNTEN) ----------
+    const selfCheckItems = [
+      { id: 'c1', text: 'Locatievoorzieningen en geotags voor camera en social media-apps uitzetten.' },
+      { id: 'c2', text: 'Strava en andere sportapps afschermen (privé-account + ruime privacy-zone).' },
+      { id: 'c3', text: 'Privacy-instellingen op Instagram, Facebook en LinkedIn controleren.' },
+      { id: 'c4', text: 'Checken dat ik nergens officiële Defensie-logo\'s op privéprofielen gebruik.' },
+      { id: 'c5', text: 'Een kort gesprek plannen met familie/vrienden over wat zij over mij posten.' },
+      { id: 'c6', text: 'Altijd toestemming vragen aan collega\'s voordat ik een foto van hen plaats.' },
+      { id: 'c7', text: 'Thuis (in een privé-venster) googelen op mijn eigen naam + sportclub/vereniging.' },
+      { id: 'c8', text: 'Het meldprotocol paraat houden: niet antwoorden, screenshot maken, melden via intranet.' }
+    ];
+
+    // ---------- WACHTTIJD-TIMER (DOCENTMODUS) ----------
+    let waitTimerInterval = null;
+    let waitRemaining = 7.0;
+
+    function startWaitTimer() {
+      clearInterval(waitTimerInterval);
+      waitRemaining = 7.0;
+      updateWaitTimerUI();
+      waitTimerInterval = setInterval(() => {
+        waitRemaining = Math.max(0, +(waitRemaining - 0.1).toFixed(1));
+        updateWaitTimerUI();
+        if (waitRemaining <= 0) clearInterval(waitTimerInterval);
+      }, 100);
+    }
+
+    function resetWaitTimer() {
+      clearInterval(waitTimerInterval);
+      waitRemaining = 7.0;
+      updateWaitTimerUI();
+    }
+
+    function updateWaitTimerUI() {
+      const disp = document.getElementById('wait-timer-display');
+      const bar = document.getElementById('wait-timer-bar');
+      disp.textContent = waitRemaining <= 0 ? 'KLAAR' : `${waitRemaining.toFixed(1)}s`;
+      disp.className = waitRemaining <= 0 ? 'font-mono text-xl font-extrabold text-emerald-400' : 'font-mono text-2xl font-extrabold text-white';
+      bar.style.width = `${(waitRemaining / 7.0) * 100}%`;
+      bar.className = waitRemaining <= 0 ? 'h-full bg-emerald-400 transition-all duration-100 rounded-full' : 'h-full bg-amber-400 transition-all duration-100 rounded-full';
+    }
+
+    // ---------- INITIALISATIE ----------
+    function initApp() {
+      renderStepper();
+      renderNulmetingButtons();
+      renderNewsFeed();
+      renderOsintSidebar();
+      renderOsintDetail();
+      renderRiskMatrix();
+      renderDilemmas();
+      renderSelfCheck();
+      updateChapterView();
+    }
+
+    // ---------- NAVIGATIE ----------
+    function renderStepper() {
+      const nav = document.getElementById('stepper-nav');
+      nav.innerHTML = chaptersMeta.map(ch => {
+        const active = ch.num === currentChapter;
+        const done = ch.num < currentChapter;
+        return `
+          <button type="button" onclick="goToChapter(${ch.num})"
+            class="flex items-center justify-center sm:justify-start gap-1.5 px-2 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition-all cursor-pointer border
+            ${active
+              ? 'bg-radar-500 text-navy-950 border-radar-400 font-bold shadow-sm'
+              : done
+                ? 'bg-navy-800 text-white border-radar-500/35 hover:bg-navy-700'
+                : 'bg-navy-900/70 text-slate-400 border-white/10 hover:text-white hover:bg-navy-800'}">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center font-mono text-[10px] font-bold shrink-0
+              ${active ? 'bg-navy-950 text-radar-400' : done ? 'bg-radar-500/20 text-radar-400' : 'bg-white/10 text-slate-400'}">
+              ${ch.num}
+            </span>
+            <span class="hidden sm:inline truncate">${ch.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function goToChapter(num) {
+      if (num < 1 || num > totalChapters) return;
+      currentChapter = num;
+      updateChapterView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeChapter(delta) {
+      goToChapter(currentChapter + delta);
+    }
+
+    function updateChapterView() {
+      for (let i = 1; i <= totalChapters; i++) {
+        document.getElementById(`chapter-${i}`).classList.toggle('hidden', i !== currentChapter);
+      }
+      renderStepper();
+      document.getElementById('progress-bar').style.width = `${(currentChapter / totalChapters) * 100}%`;
+      document.getElementById('footer-chapter-label').textContent = `HOOFDSTUK ${currentChapter} / ${totalChapters}`;
+      document.getElementById('btn-prev').disabled = currentChapter === 1;
+      document.getElementById('btn-next').disabled = currentChapter === totalChapters;
+
+      // Dynamische views verversen zodat eigen notities uit H2 altijd actueel zijn
+      if (currentChapter === 3) renderRiskMatrix();
+      if (currentChapter === 5) renderH5Recap();
+      if (currentChapter === 6) renderLiveReportPreview();
+    }
+
+    // ---------- HOOFDSTUK 1: NULMETING & NIEUWS ----------
+    function updateNulmetingSlider(key, val) {
+      state.nulmeting[key] = Number(val);
+      document.getElementById(`nm-${key}-val`).textContent = `${val} / 10`;
+      updateNulmetingBadge();
+    }
+
+    function renderNulmetingButtons() {
+      const opts = ['Ja', 'Deels', 'Nee'];
+      ['meld', 'prive'].forEach(key => {
+        const container = document.getElementById(`nm-${key}-btns`);
+        container.innerHTML = opts.map(opt => {
+          const sel = state.nulmeting[key] === opt;
+          return `
+            <button type="button" onclick="setNulmetingChoice('${key}', '${opt}')"
+              class="py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer
+              ${sel ? 'bg-amber-500 text-navy-950 border-amber-400' : 'bg-navy-900 text-slate-300 border-white/15 hover:border-radar-400'}">
+              ${opt}
+            </button>
+          `;
+        }).join('');
+      });
+      updateNulmetingBadge();
+    }
+
+    function setNulmetingChoice(key, val) {
+      state.nulmeting[key] = val;
+      renderNulmetingButtons();
+    }
+
+    function updateNulmetingBadge() {
+      const badge = document.getElementById('nulmeting-summary-badge');
+      if (state.nulmeting.meld && state.nulmeting.prive) {
+        const avg = ((state.nulmeting.opsec + state.nulmeting.persec) / 2).toFixed(1);
+        badge.textContent = `Nulmeting compleet • Gem. ${avg}/10`;
+        badge.className = 'font-mono text-xs text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-lg';
+      }
+    }
+
+    function renderNewsFeed() {
+      const grid = document.getElementById('news-grid');
+      grid.innerHTML = newsFeedData.map(item => {
+        const chosen = state.newsImpact[item.id];
+        return `
+          <article class="bg-navy-950/75 border border-white/10 rounded-xl p-4 flex flex-col justify-between gap-3.5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${item.tagClass}">${item.tag}</span>
+                <span class="font-mono text-[10px] text-slate-400">${item.date}</span>
+              </div>
+              <h4 class="text-sm font-bold text-white leading-snug">${item.title}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">${item.summary}</p>
+            </div>
+            <div class="space-y-2">
+              <p class="font-mono text-[10px] uppercase text-slate-400">Wat is de voornaamste impact?</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.options.map((opt, idx) => `
+                  <button type="button" onclick="selectNewsImpact('${item.id}', ${idx})"
+                    class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer
+                    ${chosen === idx ? 'bg-radar-500 text-navy-950 border-radar-400 font-bold' : 'bg-navy-900 text-slate-300 border-white/15 hover:border-radar-400'}">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              ${chosen !== undefined ? `
+                <div class="text-xs text-radar-300 bg-radar-500/10 border border-radar-500/30 rounded-lg p-2.5 leading-relaxed">
+                  ${item.feedback}
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+      document.getElementById('news-counter').textContent = `${Object.keys(state.newsImpact).length} / ${newsFeedData.length} beoordeeld`;
+    }
+
+    function selectNewsImpact(id, idx) {
+      state.newsImpact[id] = idx;
+      renderNewsFeed();
+    }
+
+    // ---------- HOOFDSTUK 2: OSINT WORKBENCH (8 SPOREN) ----------
+    function updateOsintCounters() {
+      let tfCorrect = 0;
+      let notesFilled = 0;
+      osintTraces.forEach(tr => {
+        if (state.osint.tfAnswers[tr.id] === tr.correctAnswer) tfCorrect++;
+        if ((state.osint.notes[tr.id] || '').trim().length > 0) notesFilled++;
+      });
+      document.getElementById('tf-score-display').textContent = tfCorrect;
+      document.getElementById('notes-count-display').textContent = notesFilled;
+    }
+
+    function isTraceAnalyzed(id) {
+      return state.osint.tfAnswers[id] !== undefined;
+    }
+
+    function renderOsintSidebar() {
+      const sb = document.getElementById('osint-sidebar');
+      sb.innerHTML = osintTraces.map((tr, idx) => {
+        const active = idx === state.osint.activeIdx;
+        const analyzed = isTraceAnalyzed(tr.id);
+        const hasNote = (state.osint.notes[tr.id] || '').trim().length > 0;
+        return `
+          <button type="button" onclick="selectOsintTrace(${idx})"
+            class="w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer
+            ${active ? 'bg-navy-800 border-radar-400 text-white shadow-sm' : 'bg-navy-950/60 border-white/5 text-slate-300 hover:bg-navy-800/60'}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-[10px] ${active ? 'text-radar-400' : 'text-slate-500'}">${tr.code}</span>
+                <span class="font-mono text-[9px] px-1.5 py-0.5 rounded border ${analyzed ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-white/5 text-slate-400 border-white/10'}">
+                  ${analyzed ? 'Geanalyseerd' : 'Te onderzoeken'}
+                </span>
+              </div>
+              <p class="text-xs font-bold truncate mt-1">${tr.title}</p>
+            </div>
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center font-mono text-[11px] font-bold shrink-0
+              ${analyzed && hasNote ? 'bg-emerald-500/20 text-emerald-400' : analyzed ? 'bg-amber-500/20 text-amber-400' : 'bg-white/5 text-slate-500'}">
+              ${analyzed ? '✓' : idx + 1}
+            </span>
+          </button>
+        `;
+      }).join('');
+      updateOsintCounters();
+    }
+
+    function selectOsintTrace(idx) {
+      state.osint.activeIdx = idx;
+      renderOsintSidebar();
+      renderOsintDetail();
+    }
+
+    function renderOsintDetail() {
+      const tr = osintTraces[state.osint.activeIdx];
+      const panel = document.getElementById('osint-detail-panel');
+      const tfAns = state.osint.tfAnswers[tr.id];
+      const noteVal = state.osint.notes[tr.id] || '';
+      const exifOpen = !!state.osint.exifScanned[tr.id];
+
+      const visualHtml = tr.img
+        ? `<div class="relative">${renderSafeImage(tr.img, tr.title, tr.imgFallback, 'h-52')}${exifOpen ? '<div class="exif-scan-line absolute left-0 right-0 h-0.5 bg-radar-400 shadow-[0_0_10px_#22d3ee] pointer-events-none"></div>' : ''}</div>`
+        : tr.customVisual();
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div>
+            <p class="font-mono text-[11px] text-radar-400">${tr.code} // ${tr.channel}</p>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">${tr.title}</h3>
+          </div>
+          <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg border ${tfAns !== undefined ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30'}">
+            ${tfAns !== undefined ? 'GEANALYSEERD ✓' : 'TE ONDERZOEKEN'}
+          </span>
+        </div>
+
+        ${visualHtml}
+
+        <div class="bg-navy-950/80 border border-white/10 rounded-xl p-4 text-sm text-slate-200 leading-relaxed">
+          <p class="font-mono text-[10px] uppercase text-slate-400 mb-1">Aangetroffen inhoud</p>
+          ${tr.content}
+        </div>
+
+        ${tr.hasExif ? `
+          <div class="space-y-2.5">
+            <button type="button" onclick="scanExif('${tr.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-radar-500/15 hover:bg-radar-500/25 border border-radar-400/40 text-radar-400 font-mono text-xs font-bold transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M9 12h6"/></svg>
+              ${exifOpen ? 'EXIF-scanner actief ✓' : 'Start EXIF-scanner'}
+            </button>
+            ${exifOpen ? `
+              <div class="rounded-xl bg-red-500/10 border border-red-500/30 p-3.5 space-y-1 font-mono text-xs text-red-200">
+                <p class="font-bold text-red-400 uppercase text-[10px]">Verborgen EXIF-metadata gevonden:</p>
+                ${tr.exifData.map(line => `<p>&gt; ${line}</p>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+
+        <!-- WAAR / NIET WAAR TOETS -->
+        <div class="bg-navy-950/90 border border-amber-500/30 rounded-xl p-4 space-y-3">
+          <p class="font-mono text-[10px] uppercase tracking-wider text-amber-400 font-bold">Toetsing // Waar of Niet waar?</p>
+          <p class="text-sm font-semibold text-white leading-relaxed">"${tr.statement}"</p>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="answerTrueFalse('${tr.id}', true)"
+              class="px-5 py-2 rounded-xl font-mono text-xs font-bold border transition-all cursor-pointer
+              ${tfAns === true ? (tr.correctAnswer === true ? 'bg-emerald-500 text-navy-950 border-emerald-400' : 'bg-red-500 text-white border-red-400') : 'bg-navy-900 text-slate-200 border-white/15 hover:border-radar-400'}">
+              WAAR
+            </button>
+            <button type="button" onclick="answerTrueFalse('${tr.id}', false)"
+              class="px-5 py-2 rounded-xl font-mono text-xs font-bold border transition-all cursor-pointer
+              ${tfAns === false ? (tr.correctAnswer === false ? 'bg-emerald-500 text-navy-950 border-emerald-400' : 'bg-red-500 text-white border-red-400') : 'bg-navy-900 text-slate-200 border-white/15 hover:border-radar-400'}">
+              NIET WAAR
+            </button>
+          </div>
+          ${tfAns !== undefined ? `
+            <div class="rounded-lg p-3 text-xs leading-relaxed border ${tfAns === tr.correctAnswer ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-200' : 'bg-red-500/10 border-red-500/35 text-red-200'}">
+              <strong class="block mb-0.5">${tfAns === tr.correctAnswer ? '✓ Juist beoordeeld!' : '✗ Niet juist — bekijk de regel:'}</strong>
+              ${tr.explanation}
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- OPEN TEKSTVAK VOOR EIGEN ANALYSE -->
+        <div class="space-y-2">
+          <label for="osint-note-${tr.id}" class="block text-sm font-bold text-white">
+            Eigen analyse (in eigen woorden)
+            <span class="block text-xs font-normal text-slate-300 mt-0.5">${tr.prompt}</span>
+          </label>
+          <textarea id="osint-note-${tr.id}" rows="3"
+            oninput="saveOsintNote('${tr.id}', this.value)"
+            placeholder="Typ hier jouw eigen bevindingen..."
+            class="w-full rounded-xl bg-navy-950 border border-white/15 focus:border-radar-400 focus:outline-none p-3.5 text-sm text-slate-100 placeholder-slate-500">${escapeHtml(noteVal)}</textarea>
+          ${tfAns !== undefined && noteVal.trim().length === 0 ? `
+            <p class="text-[11px] text-amber-400 font-mono">Tip: vul ook kort je eigen analyse in — deze tekst komt automatisch terug in Hoofdstuk 3 en je eindrapport.</p>
+          ` : ''}
+        </div>
+
+        <!-- Navigatie binnen de 8 sporen -->
+        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+          <button type="button" onclick="selectOsintTrace(${state.osint.activeIdx - 1})" ${state.osint.activeIdx === 0 ? 'disabled' : ''}
+            class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-semibold border border-white/10 disabled:opacity-35 cursor-pointer">
+            &larr; Vorig spoor
+          </button>
+          <span class="font-mono text-xs text-slate-400">Spoor ${state.osint.activeIdx + 1} / 8</span>
+          <button type="button" onclick="selectOsintTrace(${state.osint.activeIdx + 1})" ${state.osint.activeIdx === osintTraces.length - 1 ? 'disabled' : ''}
+            class="px-3.5 py-2 rounded-xl bg-radar-500 hover:bg-radar-400 text-navy-950 text-xs font-bold disabled:opacity-35 cursor-pointer">
+            Volgend spoor &rarr;
+          </button>
+        </div>
+      `;
+    }
+
+    function scanExif(id) {
+      state.osint.exifScanned[id] = true;
+      renderOsintDetail();
+    }
+
+    function answerTrueFalse(id, val) {
+      state.osint.tfAnswers[id] = val;
+      renderOsintSidebar();
+      renderOsintDetail();
+    }
+
+    function saveOsintNote(id, text) {
+      state.osint.notes[id] = text;
+      updateOsintCounters();
+      // Update sidebar icon zonder focus uit textarea te halen
+      renderOsintSidebar();
+    }
+
+    // ---------- HOOFDSTUK 3: RISICOMATRIX ----------
+    function renderRiskMatrix() {
+      const list = document.getElementById('risk-matrix-list');
+      const labels = { red: 'ROOD', orange: 'ORANJE', green: 'GROEN' };
+
+      list.innerHTML = osintTraces.map((tr, idx) => {
+        const sel = state.riskSelections[tr.id];
+        const userNote = (state.osint.notes[tr.id] || '').trim();
+        let fbHtml = '';
+        if (state.riskChecked) {
+          const ok = sel === tr.riskCorrect;
+          fbHtml = `
+            <div class="text-xs rounded-lg p-3 leading-relaxed border ${ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200' : 'bg-red-500/10 border-red-500/30 text-red-200'}">
+              <strong>${ok ? '✓ Juist ingeschat:' : `✗ Verwacht: ${labels[tr.riskCorrect]} —`}</strong> ${tr.riskReason}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 rounded-xl bg-navy-950/75 border border-white/10 space-y-2.5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <p class="text-sm font-bold text-white"><span class="font-mono text-radar-400 mr-1.5">${tr.code}:</span>${tr.title}</p>
+                <p class="text-xs text-slate-400 italic">
+                  Jouw notitie (H2): ${userNote ? `"${escapeHtml(userNote)}"` : 'Nog geen eigen notitie ingevuld.'}
+                </p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="selectRiskLevel('${tr.id}', 'red')"
+                  class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold border transition-all cursor-pointer ${sel === 'red' ? 'bg-red-500 text-white border-red-400' : 'bg-navy-900 text-red-400 border-red-500/30 hover:bg-red-500/15'}">ROOD</button>
+                <button type="button" onclick="selectRiskLevel('${tr.id}', 'orange')"
+                  class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold border transition-all cursor-pointer ${sel === 'orange' ? 'bg-amber-500 text-navy-950 border-amber-400' : 'bg-navy-900 text-amber-400 border-amber-500/30 hover:bg-amber-500/15'}">ORANJE</button>
+                <button type="button" onclick="selectRiskLevel('${tr.id}', 'green')"
+                  class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold border transition-all cursor-pointer ${sel === 'green' ? 'bg-emerald-500 text-navy-950 border-emerald-400' : 'bg-navy-900 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/15'}">GROEN</button>
+              </div>
+            </div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join('');
+      updateRiskMeter();
+    }
+
+    function selectRiskLevel(id, level) {
+      state.riskSelections[id] = level;
+      renderRiskMatrix();
+    }
+
+    function updateRiskMeter() {
+      const keys = Object.keys(state.riskSelections);
+      document.getElementById('risk-meter-count').textContent = `${keys.length} / 8 ingedeeld`;
+
+      let score = 0;
+      keys.forEach(k => {
+        if (state.riskSelections[k] === 'red') score += 16;
+        if (state.riskSelections[k] === 'orange') score += 8;
+        if (state.riskSelections[k] === 'green') score += 2;
+      });
+      const pct = Math.min(100, Math.max(4, score));
+      const bar = document.getElementById('risk-meter-bar');
+      const lbl = document.getElementById('risk-meter-label');
+      bar.style.width = `${pct}%`;
+
+      if (keys.length === 0) {
+        bar.className = 'h-full bg-slate-500 transition-all duration-300 rounded-full';
+        lbl.className = 'text-base sm:text-lg font-extrabold text-slate-300';
+        lbl.textContent = 'Nog niet ingedeeld';
+      } else if (pct >= 65) {
+        bar.className = 'h-full bg-red-500 transition-all duration-300 rounded-full';
+        lbl.className = 'text-base sm:text-lg font-extrabold text-red-400';
+        lbl.textContent = 'KRITIEK // Hoog Dreigingsprofiel';
+      } else if (pct >= 35) {
+        bar.className = 'h-full bg-amber-500 transition-all duration-300 rounded-full';
+        lbl.className = 'text-base sm:text-lg font-extrabold text-amber-400';
+        lbl.textContent = 'VERHOOGD // Kwetsbaar Profiel';
+      } else {
+        bar.className = 'h-full bg-emerald-500 transition-all duration-300 rounded-full';
+        lbl.className = 'text-base sm:text-lg font-extrabold text-emerald-400';
+        lbl.textContent = 'LAAG // Beheerst Risico';
+      }
+    }
+
+    function checkRiskMatrix() {
+      state.riskChecked = true;
+      let correct = 0;
+      osintTraces.forEach(tr => {
+        if (state.riskSelections[tr.id] === tr.riskCorrect) correct++;
+      });
+      document.getElementById('risk-check-summary').innerHTML = `<strong class="text-amber-400 font-mono">RESULTAAT: ${correct} / 8 JUIST.</strong> Bekijk de toelichting per spoor hierboven.`;
+      renderRiskMatrix();
+    }
+
+    // ---------- HOOFDSTUK 4: DILEMMA'S ----------
+    function renderDilemmas() {
+      const container = document.getElementById('dilemmas-container');
+      container.innerHTML = dilemmasData.map(d => {
+        const chosen = state.dilemmas.choices[d.id];
+        const noteVal = state.dilemmas.notes[d.id] || '';
+        return `
+          <div class="bg-navy-900 border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-radar-400 bg-radar-500/10 border border-radar-500/25 px-2.5 py-1 rounded-lg">${d.tag}</span>
+              <h3 class="text-lg font-extrabold text-white mt-2">${d.title}</h3>
+              <p class="text-sm text-slate-300 bg-navy-950/75 border border-white/10 rounded-xl p-4 mt-2 leading-relaxed">${d.scenario}</p>
+            </div>
+
+            <div class="space-y-2">
+              ${d.options.map((opt, idx) => {
+                const isSel = chosen === idx;
+                let cls = 'bg-navy-950/60 border-white/10 text-slate-200 hover:border-radar-400/60';
+                if (isSel) {
+                  cls = opt.correct
+                    ? 'bg-emerald-500/15 border-emerald-400 text-emerald-100 font-semibold'
+                    : 'bg-red-500/15 border-red-400 text-red-100 font-semibold';
+                }
+                return `
+                  <button type="button" onclick="chooseDilemma('${d.id}', ${idx})"
+                    class="w-full text-left p-3.5 rounded-xl border text-sm transition-all cursor-pointer ${cls}">
+                    <span class="font-mono text-xs text-slate-400 mr-2">${String.fromCharCode(65 + idx)}.</span>${opt.label}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${chosen !== undefined ? `
+              <div class="rounded-xl p-3.5 border text-xs leading-relaxed ${d.options[chosen].correct ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-200' : 'bg-amber-500/10 border-amber-500/35 text-amber-100'}">
+                <strong>Feedback:</strong> ${d.options[chosen].feedback}
+              </div>
+            ` : ''}
+
+            <div class="pt-2 space-y-1.5">
+              <label for="dil-note-${d.id}" class="block text-xs font-bold text-slate-200">
+                Hoe zou jij dit in je eigen woorden aanpakken of tegen je collega zeggen?
+              </label>
+              <textarea id="dil-note-${d.id}" rows="2"
+                oninput="saveDilemmaNote('${d.id}', this.value)"
+                placeholder="Schrijf kort op wat jij concreet zou zeggen of doen..."
+                class="w-full rounded-xl bg-navy-950 border border-white/15 focus:border-radar-400 focus:outline-none p-3 text-sm text-slate-100 placeholder-slate-500">${escapeHtml(noteVal)}</textarea>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function chooseDilemma(id, idx) {
+      state.dilemmas.choices[id] = idx;
+      renderDilemmas();
+    }
+
+    function saveDilemmaNote(id, val) {
+      state.dilemmas.notes[id] = val;
+    }
+
+    // ---------- HOOFDSTUK 5: DREIGINGSANALYSE ----------
+    function renderH5Recap() {
+      const box = document.getElementById('h5-recap-box');
+      let riskCorrectCount = 0;
+      osintTraces.forEach(tr => {
+        if (state.riskSelections[tr.id] === tr.riskCorrect) riskCorrectCount++;
+      });
+
+      const filledNotes = osintTraces.filter(tr => (state.osint.notes[tr.id] || '').trim().length > 0);
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+          <p class="font-mono text-xs font-bold text-radar-400 uppercase">Jouw verzamelde input (H2 &amp; H3)</p>
+          <span class="font-mono text-xs text-amber-400">Risicomatrix score: ${riskCorrectCount} / 8</span>
+        </div>
+        ${filledNotes.length > 0 ? `
+          <div class="grid md:grid-cols-2 gap-2.5 text-xs">
+            ${filledNotes.map(tr => `
+              <div class="bg-navy-900 border border-white/10 rounded-lg p-2.5">
+                <p class="font-bold text-white">${tr.code}: ${tr.title}</p>
+                <p class="text-slate-300 mt-0.5">${escapeHtml(state.osint.notes[tr.id])}</p>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<p class="text-xs text-slate-400 italic">Je hebt in Hoofdstuk 2 nog geen eigen notities ingevuld. Je kunt altijd terug om ze aan te vullen.</p>`}
+      `;
+
+      // Synchroniseer textareas met state
+      document.getElementById('adv-threat').value = state.advice.threat;
+      document.getElementById('adv-measures').value = state.advice.measures;
+      document.getElementById('adv-env').value = state.advice.environment;
+    }
+
+    function saveAdviceField(key, val) {
+      state.advice[key] = val;
+    }
+
+    // ---------- HOOFDSTUK 6: ANONIEME ZELFCHECK & RAPPORT ----------
+    function renderSelfCheck() {
+      const list = document.getElementById('selfcheck-list');
+      list.innerHTML = selfCheckItems.map((item, idx) => {
+        const val = state.selfCheck[item.id];
+        return `
+          <div class="p-3.5 rounded-xl bg-navy-950/75 border border-white/10 flex items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-slate-200"><span class="font-mono text-radar-400 mr-1.5">${idx + 1}.</span>${item.text}</p>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="setSelfCheck('${item.id}', 'ja')"
+                class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold border cursor-pointer ${val === 'ja' ? 'bg-emerald-500 text-navy-950 border-emerald-400' : 'bg-navy-900 text-slate-300 border-white/15'}">JA</button>
+              <button type="button" onclick="setSelfCheck('${item.id}', 'nee')"
+                class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold border cursor-pointer ${val === 'nee' ? 'bg-amber-500 text-navy-950 border-amber-400' : 'bg-navy-900 text-slate-300 border-white/15'}">NEE</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('selfcheck-count').textContent = `${Object.keys(state.selfCheck).length} / 8 beantwoord`;
+    }
+
+    function setSelfCheck(id, val) {
+      state.selfCheck[id] = val;
+      renderSelfCheck();
+      renderLiveReportPreview();
+    }
+
+    function buildReportData() {
+      let tfScore = 0;
+      let riskScore = 0;
+      osintTraces.forEach(tr => {
+        if (state.osint.tfAnswers[tr.id] === tr.correctAnswer) tfScore++;
+        if (state.riskSelections[tr.id] === tr.riskCorrect) riskScore++;
+      });
+      return { tfScore, riskScore };
+    }
+
+    function renderLiveReportPreview() {
+      const { tfScore, riskScore } = buildReportData();
+      const preview = document.getElementById('live-report-preview');
+      preview.innerHTML = `
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div class="bg-navy-950 border border-white/10 rounded-xl p-3.5">
+            <p class="font-mono text-[10px] uppercase text-slate-400">Waar/Niet waar Score (H2)</p>
+            <p class="font-mono text-xl font-extrabold text-radar-400 mt-0.5">${tfScore} / 8</p>
+          </div>
+          <div class="bg-navy-950 border border-white/10 rounded-xl p-3.5">
+            <p class="font-mono text-[10px] uppercase text-slate-400">Risicomatrix Score (H3)</p>
+            <p class="font-mono text-xl font-extrabold text-amber-400 mt-0.5">${riskScore} / 8</p>
+          </div>
+          <div class="bg-navy-950 border border-white/10 rounded-xl p-3.5">
+            <p class="font-mono text-[10px] uppercase text-slate-400">Anonieme Zelfcheck (H6)</p>
+            <p class="font-mono text-xl font-extrabold text-emerald-400 mt-0.5">${Object.keys(state.selfCheck).length} / 8</p>
+          </div>
+        </div>
+
+        <div class="bg-navy-950/75 border border-white/10 rounded-xl p-4 space-y-2 text-xs">
+          <p class="font-mono text-[11px] font-bold uppercase text-amber-400">Eindadvies voor Adelborst V. Acature (H5)</p>
+          <p><strong class="text-white">Grootste kwetsbaarheid:</strong> ${escapeHtml(state.advice.threat) || '<span class="text-slate-500 italic">Nog niet ingevuld</span>'}</p>
+          <p><strong class="text-white">Top 3 maatregelen:</strong> ${escapeHtml(state.advice.measures) || '<span class="text-slate-500 italic">Nog niet ingevuld</span>'}</p>
+          <p><strong class="text-white">Advies omgeving:</strong> ${escapeHtml(state.advice.environment) || '<span class="text-slate-500 italic">Nog niet ingevuld</span>'}</p>
+        </div>
+      `;
+    }
+
+    function printFullReport() {
+      const { tfScore, riskScore } = buildReportData();
+      const dateStr = new Date().toLocaleDateString('nl-NL');
+      const container = document.getElementById('print-report-container');
+
+      container.innerHTML = `
+        <div class="border-b-2 border-slate-900 pb-3 mb-5 flex justify-between items-end">
+          <div>
+            <p class="font-mono text-xs uppercase text-slate-500 font-bold">Koninklijk Instituut voor de Marine • Operatie Digitale Spiegel</p>
+            <h1 class="text-2xl font-extrabold text-slate-900">Analistenrapport &amp; Anonieme Zelfcheck (Zero-Data)</h1>
+          </div>
+          <p class="font-mono text-xs text-slate-500">${dateStr}</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+          <div class="border border-slate-300 rounded-lg p-3">
+            <p class="text-[11px] uppercase text-slate-500 font-mono">Waar/Niet waar</p>
+            <p class="text-lg font-extrabold">${tfScore} / 8</p>
+          </div>
+          <div class="border border-slate-300 rounded-lg p-3">
+            <p class="text-[11px] uppercase text-slate-500 font-mono">Risicomatrix</p>
+            <p class="text-lg font-extrabold">${riskScore} / 8</p>
+          </div>
+          <div class="border border-slate-300 rounded-lg p-3">
+            <p class="text-[11px] uppercase text-slate-500 font-mono">Nulmeting OPSEC/PERSEC</p>
+            <p class="text-lg font-extrabold">${state.nulmeting.opsec}/10 &amp; ${state.nulmeting.persec}/10</p>
+          </div>
+        </div>
+
+        <h2 class="text-base font-extrabold border-b border-slate-300 pb-1 mb-2">1. Eigen OSINT-analyses (Dossier Adelborst V. Acature)</h2>
+        <div class="space-y-2 mb-5 text-xs">
+          ${osintTraces.map(tr => `
+            <div class="border border-slate-200 rounded p-2">
+              <strong>${tr.code} — ${tr.title}:</strong>
+              <p class="mt-0.5 text-slate-700">${escapeHtml(state.osint.notes[tr.id]) || '<em>Geen notitie ingevuld</em>'}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <h2 class="text-base font-extrabold border-b border-slate-300 pb-1 mb-2">2. Praktijkdilemma's — Eigen aanpak (H4)</h2>
+        <div class="space-y-2 mb-5 text-xs">
+          ${dilemmasData.map(d => `
+            <div class="border border-slate-200 rounded p-2">
+              <strong>${d.title}:</strong>
+              <p class="mt-0.5 text-slate-700">${escapeHtml(state.dilemmas.notes[d.id]) || '<em>Geen reactie ingevuld</em>'}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <h2 class="text-base font-extrabold border-b border-slate-300 pb-1 mb-2">3. Dreigingsanalyse &amp; Advies voor Adelborst V. Acature (H5)</h2>
+        <div class="space-y-2 mb-5 text-xs">
+          <p><strong>Grootste kwetsbaarheid:</strong> ${escapeHtml(state.advice.threat) || '<em>Niet ingevuld</em>'}</p>
+          <p><strong>Top 3 maatregelen:</strong> ${escapeHtml(state.advice.measures) || '<em>Niet ingevuld</em>'}</p>
+          <p><strong>Advies omgeving:</strong> ${escapeHtml(state.advice.environment) || '<em>Niet ingevuld</em>'}</p>
+        </div>
+
+        <h2 class="text-base font-extrabold border-b border-slate-300 pb-1 mb-2">4. Anonieme Zelfcheck voor Thuis (H6)</h2>
+        <div class="space-y-1.5 mb-5 text-xs">
+          ${selfCheckItems.map((item, idx) => `
+            <p><strong>[${(state.selfCheck[item.id] || '   ').toUpperCase()}]</strong> ${idx + 1}. ${item.text}</p>
+          `).join('')}
+        </div>
+
+        <div class="border-t border-slate-300 pt-3 text-[11px] text-slate-600">
+          <strong>Defensie Meldprotocol:</strong> Niet antwoorden &bull; Niet klikken op links &bull; Niets verwijderen vóórdat je een screenshot hebt gemaakt &bull; Direct officieel melden via <em>'melding voorval'</em> op het Intranetportaal Defensie.
+        </div>
+      `;
+
+      window.print();
+    }
+
+    // ---------- DOCENTMODUS & RESET MODAL ----------
+    function toggleDocentDrawer(show) {
+      document.getElementById('docent-drawer').classList.toggle('hidden', !show);
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmSessionReset() {
+      // Reset alle state in-memory
+      state.nulmeting = { opsec: 5, persec: 5, meld: null, prive: null };
+      state.newsImpact = {};
+      state.osint = { activeIdx: 0, tfAnswers: {}, notes: {}, exifScanned: {} };
+      state.riskSelections = {};
+      state.riskChecked = false;
+      state.dilemmas = { choices: {}, notes: {} };
+      state.advice = { threat: '', measures: '', environment: '' };
+      state.selfCheck = {};
+
+      document.getElementById('nm-opsec').value = 5;
+      document.getElementById('nm-opsec-val').textContent = '5 / 10';
+      document.getElementById('nm-persec').value = 5;
+      document.getElementById('nm-persec-val').textContent = '5 / 10';
+      document.getElementById('nulmeting-summary-badge').textContent = 'Vul de 4 vragen in';
+      document.getElementById('nulmeting-summary-badge').className = 'font-mono text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-lg';
+
+      closeResetModal();
+      currentChapter = 1;
+      initApp();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Start applicatie
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
