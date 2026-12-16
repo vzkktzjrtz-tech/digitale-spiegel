@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Interactieve Zero-Data leeromgeving Mediawijsheid &amp; OPSEC voor het KIM (Operatie Digitale Spiegel v2.0)." />
+  <meta name="description" content="Interactieve Zero-Data leeromgeving Mediawijsheid &amp; OPSEC voor het KIM (Operatie Digitale Spiegel v2.1)." />
   <meta name="robots" content="noindex, nofollow" />
   <title>OPERATIE DIGITALE SPIEGEL — Mediawijsheid &amp; OPSEC | KIM</title>
 
@@ -218,6 +218,7 @@
         <div class="font-mono text-[11px] text-slate-300 bg-navy-950/80 border border-white/15 rounded-xl px-4 py-2.5 shrink-0">
           <p class="text-emerald-400 font-semibold">MODE: ZERO-DATA (IN-MEMORY)</p>
           <p>LEIDRAAD: HANDLEIDING DEFENSIE</p>
+          <p class="text-cyan-300">VERSIE: 2.1 (ACTUEEL)</p>
         </div>
       </div>
     </div>
@@ -227,12 +228,23 @@
 
       <!-- ==================== HOOFDSTUK 1: BRIEFING, NULMETING & NIEUWSFEED ==================== -->
       <section id="chapter-1" class="chapter-panel space-y-6">
-        <!-- Missiebriefing -->
-        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-sm space-y-3.5">
+        <!-- Rode draad H1 -->
+        <div class="bg-navy-900/5 dark:bg-navy-900/80 border-l-4 border-cyan-600 dark:border-radar-400 rounded-r-xl px-4 py-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-800 dark:text-radar-400">Rode draad (1/6):</span>
+          <span>Bepaal eerst je startpunt en zie de urgentie in het nieuws &rarr; daarna onderzoek je het dossier van V. Acature (H2).</span>
+        </div>
+
+        <!-- Missiebriefing (Theorie & kader) -->
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 border-l-4 border-l-indigo-600 dark:border-l-indigo-400 rounded-2xl p-5 sm:p-6 shadow-sm space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-radar-400 bg-cyan-50 dark:bg-radar-500/10 border border-cyan-200 dark:border-radar-500/30 px-3 py-1 rounded-full">
-              Hoofdstuk 1 // Missiebriefing
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 px-2.5 py-1 rounded-lg">
+                📘 Theorie &amp; kader
+              </span>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-radar-400 bg-cyan-50 dark:bg-radar-500/10 border border-cyan-200 dark:border-radar-500/30 px-3 py-1 rounded-full">
+                Hoofdstuk 1 // Missiebriefing
+              </span>
+            </div>
             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">FICTIEF DOSSIER: V. ACATURE</span>
           </div>
           <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white">Jouw opdracht als inlichtingenanalist</h3>
@@ -241,10 +253,13 @@
           </p>
         </div>
 
-        <!-- 4-Vragen Nulmeting -->
-        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+        <!-- 4-Vragen Nulmeting (Eigen reflectie) -->
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 border-l-4 border-l-emerald-600 dark:border-l-emerald-400 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-3.5">
-            <div>
+            <div class="space-y-1">
+              <span class="inline-block font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-2.5 py-0.5 rounded-lg">
+                ✍️ Eigen reflectie
+              </span>
               <h3 class="text-lg font-bold text-navy-900 dark:text-white">Nulmeting: Waar sta je nu?</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400">Geef eerlijk je huidige inschatting op de 4 onderdelen hieronder.</p>
             </div>
@@ -274,25 +289,30 @@
               <div class="flex justify-between font-mono text-[10px] text-slate-500"><span>1 (Openbaar)</span><span>10 (Dichtgetimmerd)</span></div>
             </div>
 
-            <!-- Vraag 3: Meerkeuze Meldprotocol -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/75 border border-slate-200 dark:border-white/10 space-y-2.5">
-              <p class="text-sm font-medium text-slate-800 dark:text-slate-200">3. Ken je het exacte <strong class="text-amber-600 dark:text-amber-400">meldprotocol</strong> bij een verdachte online benadering?</p>
-              <div class="grid grid-cols-3 gap-2" id="nm-meld-btns"></div>
+            <!-- Vraag 3: Meldprotocol -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/75 border border-slate-200 dark:border-white/10 space-y-3">
+              <p class="text-sm font-medium text-slate-800 dark:text-slate-200">3. Weet jij op dit moment precies hoe het <strong class="text-cyan-700 dark:text-radar-400">meldprotocol</strong> werkt bij een verdachte online benadering?</p>
+              <div id="nm-meld-btns" class="grid grid-cols-3 gap-2"></div>
             </div>
 
-            <!-- Vraag 4: Meerkeuze Privé/Werk -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/75 border border-slate-200 dark:border-white/10 space-y-2.5">
-              <p class="text-sm font-medium text-slate-800 dark:text-slate-200">4. Vind je de grens tussen <strong class="text-amber-600 dark:text-amber-400">privé-accounts en vertegenwoordiger van Defensie</strong> altijd duidelijk?</p>
-              <div class="grid grid-cols-3 gap-2" id="nm-prive-btns"></div>
+            <!-- Vraag 4: Privé vs. Defensie -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/75 border border-slate-200 dark:border-white/10 space-y-3">
+              <p class="text-sm font-medium text-slate-800 dark:text-slate-200">4. Heb je met <strong class="text-cyan-700 dark:text-radar-400">familie en vrienden</strong> afspraken gemaakt over wat zij over jou en Defensie online mogen plaatsen?</p>
+              <div id="nm-prive-btns" class="grid grid-cols-3 gap-2"></div>
             </div>
           </div>
         </div>
 
-        <!-- Actuele Nieuwsfeed (Echte mediavoorbeelden) -->
-        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+        <!-- Actuele Nieuwsfeed (Praktijk & tool) -->
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 border-l-4 border-l-cyan-600 dark:border-l-radar-400 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-3.5">
-            <div>
-              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Actuele Media &amp; Praktijkvoorbeelden</span>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-800 dark:text-radar-400 bg-cyan-50 dark:bg-radar-500/15 border border-cyan-200 dark:border-radar-500/30 px-2.5 py-0.5 rounded-lg">
+                  🔍 Praktijk &amp; media
+                </span>
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Actuele praktijkvoorbeelden</span>
+              </div>
               <h3 class="text-lg font-bold text-navy-900 dark:text-white">Kansen, Beeldvorming &amp; Dreiging in het Nieuws</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Beoordeel per mediabericht wat de voornaamste impact is op Defensie.</p>
             </div>
@@ -305,9 +325,20 @@
 
       <!-- ==================== HOOFDSTUK 2: HET OSINT-DOSSIER (8 SPOREN WORKBENCH) ==================== -->
       <section id="chapter-2" class="chapter-panel hidden space-y-6">
-        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-radar-500/30 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-radar-400">Hoofdstuk 2 // OSINT-Workbench • Fictief Dossier</span>
+        <!-- Rode draad H2 -->
+        <div class="bg-navy-900/5 dark:bg-navy-900/80 border-l-4 border-cyan-600 dark:border-radar-400 rounded-r-xl px-4 py-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-800 dark:text-radar-400">Rode draad (2/6):</span>
+          <span>Onderzoek de 8 losse sporen van V. Acature. Jouw notities neem je automatisch mee naar de Risicomatrix (H3) en je eindadvies (H5).</span>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-radar-500/30 border-l-4 border-l-cyan-600 dark:border-l-radar-400 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-800 dark:text-radar-400 bg-cyan-50 dark:bg-radar-500/15 border border-cyan-200 dark:border-radar-500/30 px-2.5 py-0.5 rounded-lg">
+                🔍 Praktijk &amp; tool
+              </span>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hoofdstuk 2 // OSINT-Workbench • Fictief Dossier</span>
+            </div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white mt-0.5">Dossier: Adelborst V. Acature (8 Sporen)</h2>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
               Let goed op: tussen de 8 sporen zitten zowel <strong class="text-red-600 dark:text-red-400">gevaarlijke lekken</strong> als <strong class="text-emerald-600 dark:text-emerald-400">goede, veilige voorbeelden</strong>. Beantwoord de stelling en noteer je eigen analyse.
@@ -338,11 +369,22 @@
 
       <!-- ==================== HOOFDSTUK 3: DE RISICOMATRIX ==================== -->
       <section id="chapter-3" class="chapter-panel hidden space-y-6">
-        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+        <!-- Rode draad H3 -->
+        <div class="bg-navy-900/5 dark:bg-navy-900/80 border-l-4 border-amber-500 rounded-r-xl px-4 py-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Rode draad (3/6):</span>
+          <span>Weeg jouw bevindingen uit H2 in Rood, Oranje of Groen. Dit totaalprofiel vormt straks de basis voor jouw advies in H5.</span>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 border-l-4 border-l-amber-500 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
           <div>
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 px-3 py-1 rounded-full">
-              Hoofdstuk 3 // Selecteren &amp; Wegen
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 px-2.5 py-1 rounded-lg">
+                ✅ Kennischeck
+              </span>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 px-3 py-1 rounded-full">
+                Hoofdstuk 3 // Selecteren &amp; Wegen
+              </span>
+            </div>
             <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white mt-2">De OPSEC/PERSEC Risicomatrix</h2>
             <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
               Weeg alle 8 sporen op basis van jouw notities uit Hoofdstuk 2:
@@ -381,10 +423,21 @@
 
       <!-- ==================== HOOFDSTUK 4: MARITIEME PRAKTIJKDILEMMA'S ==================== -->
       <section id="chapter-4" class="chapter-panel hidden space-y-6">
-        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-sm">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-radar-400 bg-cyan-50 dark:bg-radar-500/10 border border-cyan-200 dark:border-radar-500/30 px-3 py-1 rounded-full">
-            Hoofdstuk 4 // Praktijkdilemma's + Eigen Reactie
-          </span>
+        <!-- Rode draad H4 -->
+        <div class="bg-navy-900/5 dark:bg-navy-900/80 border-l-4 border-amber-500 rounded-r-xl px-4 py-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Rode draad (4/6):</span>
+          <span>Pas de Defensie-kaders toe op 3 herkenbare KIM-situaties en oefen hoe jij collega's en familie aanspreekt.</span>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 border-l-4 border-l-amber-500 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 px-2.5 py-1 rounded-lg">
+              ✅ Kennischeck &amp; ✍️ Reflectie
+            </span>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-radar-400 bg-cyan-50 dark:bg-radar-500/10 border border-cyan-200 dark:border-radar-500/30 px-3 py-1 rounded-full">
+              Hoofdstuk 4 // Praktijkdilemma's
+            </span>
+          </div>
           <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white mt-2">3 Maritieme Praktijkdilemma's</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
             Kies per situatie jouw handelingsoptie als toekomstig officier én schrijf in je eigen woorden op hoe jij het gesprek of de reactie concreet aanpakt.
@@ -396,10 +449,21 @@
 
       <!-- ==================== HOOFDSTUK 5: DE DREIGINGSANALYSE VAN V. ACATURE ==================== -->
       <section id="chapter-5" class="chapter-panel hidden space-y-6">
-        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 px-3 py-1 rounded-full">
-            Hoofdstuk 5 // Verwerken &amp; Advies
-          </span>
+        <!-- Rode draad H5 -->
+        <div class="bg-navy-900/5 dark:bg-navy-900/80 border-l-4 border-emerald-600 dark:border-emerald-400 rounded-r-xl px-4 py-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Rode draad (5/6):</span>
+          <span>Bundel jouw losse sporen (H2) en risicoweging (H3) tot één concreet veiligheidsadvies voor V. Acature.</span>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 border-l-4 border-l-indigo-600 dark:border-l-indigo-400 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 px-2.5 py-1 rounded-lg">
+              📘 Overzicht uit H2 &amp; H3
+            </span>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 px-3 py-1 rounded-full">
+              Hoofdstuk 5 // Verwerken &amp; Advies
+            </span>
+          </div>
           <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white">De Dreigingsanalyse van Adelborst V. Acature</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300">
             Hieronder zie je jouw eigen bevindingen uit Hoofdstuk 2 en 3. Gebruik deze input om jouw definitieve adviesrapport voor V. Acature te schrijven.
@@ -408,7 +472,12 @@
           <div id="h5-recap-box" class="bg-slate-50 dark:bg-navy-950/80 border border-slate-200 dark:border-white/10 rounded-xl p-4 space-y-3"></div>
         </div>
 
-        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 border-l-4 border-l-emerald-600 dark:border-l-emerald-400 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div>
+            <span class="inline-block font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-2.5 py-0.5 rounded-lg">
+              ✍️ Eigen reflectie &amp; eindadvies
+            </span>
+          </div>
           <div class="space-y-2">
             <label for="adv-threat" class="block text-sm font-bold text-navy-900 dark:text-white">
               1. Grootste OPSEC/PERSEC-kwetsbaarheid (combinatie van sporen)
@@ -437,11 +506,22 @@
 
       <!-- ==================== HOOFDSTUK 6: ANONIEME ZELFCHECK & EXPORT DOSSIER ==================== -->
       <section id="chapter-6" class="chapter-panel hidden space-y-6">
-        <div class="bg-white dark:bg-navy-900 border border-emerald-300 dark:border-emerald-500/35 rounded-2xl p-5 sm:p-6 shadow-sm space-y-3">
+        <!-- Rode draad H6 -->
+        <div class="bg-navy-900/5 dark:bg-navy-900/80 border-l-4 border-emerald-600 dark:border-emerald-400 rounded-r-xl px-4 py-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Rode draad (6/6):</span>
+          <span>Vertaal de les anoniem naar jouw eigen telefoon (100% privé) en sla je complete Analistenrapport op als PDF.</span>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 border border-emerald-300 dark:border-emerald-500/35 border-l-4 border-l-emerald-600 dark:border-l-emerald-400 rounded-2xl p-5 sm:p-6 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-3 py-1 rounded-full">
-              Hoofdstuk 6 // Anonieme Zelfcheck &amp; Export
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-2.5 py-1 rounded-lg">
+                ✍️ Eigen reflectie (Privé)
+              </span>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-3 py-1 rounded-full">
+                Hoofdstuk 6 // Zelfcheck &amp; Export
+              </span>
+            </div>
             <span class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">100% PRIVÉ (WORDT NOOIT GEDEELD)</span>
           </div>
           <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white">Transfer naar Thuis &amp; Analistenrapport</h2>
@@ -1068,7 +1148,7 @@
     // ---------- LIVE MEEKIJKEN (PEERJS ZERO-DATA PEER-TO-PEER) ----------
     let teacherPeer = null;
     let teacherSessionCode = null;
-    let connectedStudents = {}; // { peerId: { alias, chapter, tfScore, riskScore, notesCount, osintNotes, dilemmaNotes, advice, updatedAt } }
+    let connectedStudents = {};
     let expandedStudentId = null;
 
     let studentPeer = null;
@@ -1464,6 +1544,7 @@
       const opts = ['Ja', 'Deels', 'Nee'];
       ['meld', 'prive'].forEach(key => {
         const container = document.getElementById(`nm-${key}-btns`);
+        if (!container) return;
         container.innerHTML = opts.map(opt => {
           const sel = state.nulmeting[key] === opt;
           return `
@@ -1588,7 +1669,6 @@
       state.osint.activeIdx = idx;
       renderOsintSidebar();
       renderOsintDetail();
-      // Op mobiel netjes naar het geopende spoor scrollen
       if (fromSidebarClick && window.innerWidth < 1024) {
         const panel = document.getElementById('osint-detail-panel');
         if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1619,16 +1699,20 @@
 
         ${visualHtml}
 
-        <div class="bg-slate-50 dark:bg-navy-950/80 border border-slate-200 dark:border-white/10 rounded-xl p-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-          <p class="font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400 mb-1">Aangetroffen inhoud</p>
-          ${tr.content}
+        <!-- STAP 1 VAN SPOOR: PRAKTIJK & TOOL -->
+        <div class="bg-slate-50 dark:bg-navy-950/80 border border-slate-200 dark:border-white/10 border-l-4 border-l-cyan-600 dark:border-l-radar-400 rounded-xl p-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-800 dark:text-radar-400 bg-cyan-50 dark:bg-radar-500/15 border border-cyan-200 dark:border-radar-500/30 px-2 py-0.5 rounded">🔍 Praktijk &amp; bron</span>
+            <span class="font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400">Stap 1: Bekijk het spoor</span>
+          </div>
+          <p>${tr.content}</p>
         </div>
 
         ${tr.hasExif ? `
           <div class="space-y-2.5">
             <button type="button" onclick="scanExif('${tr.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 dark:bg-radar-500/15 dark:hover:bg-radar-500/25 border border-cyan-300 dark:border-radar-400/40 text-cyan-800 dark:text-radar-400 font-mono text-xs font-bold transition-colors cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M9 12h6"/></svg>
-              ${exifOpen ? 'EXIF-scanner actief ✓' : 'Start EXIF-scanner'}
+              ${exifOpen ? 'EXIF-scanner actief ✓' : 'Start EXIF-scanner (Interactieve tool)'}
             </button>
             ${exifOpen ? `
               <div class="rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 p-3.5 space-y-1 font-mono text-xs text-red-800 dark:text-red-200">
@@ -1639,9 +1723,12 @@
           </div>
         ` : ''}
 
-        <!-- WAAR / NIET WAAR TOETS -->
-        <div class="bg-slate-50 dark:bg-navy-950/90 border border-amber-300 dark:border-amber-500/30 rounded-xl p-4 space-y-3">
-          <p class="font-mono text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400 font-bold">Toetsing // Waar of Niet waar?</p>
+        <!-- STAP 2 VAN SPOOR: KENNISCHECK (WAAR / NIET WAAR) -->
+        <div class="bg-slate-50 dark:bg-navy-950/90 border border-amber-300 dark:border-amber-500/30 border-l-4 border-l-amber-500 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-500/15 border border-amber-300 dark:border-amber-500/30 px-2 py-0.5 rounded">✅ Kennischeck // Waar of Niet waar?</span>
+            <span class="font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400">Stap 2: Toets aan Defensie-beleid</span>
+          </div>
           <p class="text-sm font-semibold text-navy-900 dark:text-white leading-relaxed">"${tr.statement}"</p>
           <div class="flex flex-wrap gap-2.5">
             <button type="button" onclick="answerTrueFalse('${tr.id}', true)"
@@ -1657,14 +1744,18 @@
           </div>
           ${tfAns !== undefined ? `
             <div class="rounded-lg p-3 text-xs leading-relaxed border ${tfAns === tr.correctAnswer ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/35 text-emerald-900 dark:text-emerald-200' : 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/35 text-red-900 dark:text-red-200'}">
-              <strong class="block mb-0.5">${tfAns === tr.correctAnswer ? '✓ Juist beoordeeld!' : '✗ Niet juist — bekijk de toelichting:'}</strong>
+              <strong class="block mb-0.5">${tfAns === tr.correctAnswer ? '✓ Juist beoordeeld (📘 Theorie &amp; kader):' : '✗ Niet juist — bekijk het Defensie-kader (📘 Theorie):'}</strong>
               ${tr.explanation}
             </div>
           ` : ''}
         </div>
 
-        <!-- OPEN TEKSTVAK VOOR EIGEN ANALYSE -->
-        <div class="space-y-2">
+        <!-- STAP 3 VAN SPOOR: EIGEN REFLECTIE / ANALYSE -->
+        <div class="bg-slate-50/70 dark:bg-navy-950/60 border border-slate-200 dark:border-white/10 border-l-4 border-l-emerald-600 dark:border-l-emerald-400 rounded-xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-2 py-0.5 rounded">✍️ Eigen reflectie &amp; analyse</span>
+            <span class="font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400">Stap 3: Noteer voor je rapport</span>
+          </div>
           <label for="osint-note-${tr.id}" class="block text-sm font-bold text-navy-900 dark:text-white">
             Eigen analyse (in eigen woorden)
             <span class="block text-xs font-normal text-slate-600 dark:text-slate-300 mt-0.5">${tr.prompt}</span>
@@ -1672,7 +1763,7 @@
           <textarea id="osint-note-${tr.id}" rows="3"
             oninput="saveOsintNote('${tr.id}', this.value)"
             placeholder="Typ hier jouw eigen bevindingen..."
-            class="w-full rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-white/15 focus:border-cyan-600 dark:focus:border-radar-400 focus:outline-none p-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500">${escapeHtml(noteVal)}</textarea>
+            class="w-full rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-white/15 focus:border-cyan-600 dark:focus:border-radar-400 focus:outline-none p-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500">${escapeHtml(noteVal)}</textarea>
           ${tfAns !== undefined && noteVal.trim().length === 0 ? `
             <p class="text-[11px] text-amber-700 dark:text-amber-400 font-mono">Tip: vul ook kort je eigen analyse in — deze tekst komt automatisch terug in Hoofdstuk 3 en je eindrapport.</p>
           ` : ''}
@@ -1705,7 +1796,6 @@
       scheduleSyncToTeacher();
     }
 
-    // Geen volledige sidebar re-render tijdens typen -> voorkomt verspringen op iOS!
     function saveOsintNote(id, text) {
       state.osint.notes[id] = text;
       updateOsintCounters();
@@ -1826,6 +1916,7 @@
             </div>
 
             <div class="space-y-2">
+              <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 px-2 py-0.5 rounded">✅ Kennischeck // Kies jouw handelingsoptie</span>
               ${d.options.map((opt, idx) => {
                 const isSel = chosen === idx;
                 let cls = 'bg-slate-50 dark:bg-navy-950/60 border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-200 hover:border-cyan-600';
@@ -1848,8 +1939,8 @@
                 <strong>Feedback:</strong> ${d.options[chosen].feedback}
               </div>
             ` : ''}
-
-            <div class="pt-2 space-y-1.5">
+            <div class="pt-3 border-t border-slate-200 dark:border-white/10 space-y-1.5">
+              <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-2 py-0.5 rounded">✍️ Eigen reflectie // Formuleer je reactie</span>
               <label for="dil-note-${d.id}" class="block text-xs font-bold text-slate-700 dark:text-slate-200">
                 Hoe zou jij dit in je eigen woorden aanpakken of tegen je collega zeggen?
               </label>
